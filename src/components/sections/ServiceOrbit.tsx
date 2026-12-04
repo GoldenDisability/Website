@@ -3,7 +3,7 @@ import { Icon } from "../Icon";
 import { servicePath, services } from "@/content/services";
 
 /**
- * Seven services in orbit around the sun. On load they travel out from the
+ * Services in orbit around the sun. On load they travel out from the
  * centre one by one, then stay still. Pointer users can click a service;
  * the full, accessible list of services follows straight after, so this
  * visual is hidden from assistive technology and skipped by the keyboard.

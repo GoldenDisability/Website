@@ -12,7 +12,7 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "NDIS services in Melbourne",
   description:
-    "Seven NDIS supports from one small Melbourne team: personal care, household tasks, community participation, life skills, transport and group activities.",
+    "Ten NDIS supports from one small Melbourne team: supported independent living, shared living, personal care, household tasks, community participation, life skills, transport, life transitions and group activities.",
   alternates: { canonical: "/services" },
 };
 
@@ -28,7 +28,7 @@ export default function ServicesPage() {
             <div className="l-hero__copy">
               <p className="gd-eyebrow gd-enter">Our services</p>
               <h1 id="page-title" className="gd-enter" style={{ "--i": 1, fontSize: "clamp(44px, 3.4vw + 26px, 80px)" } as React.CSSProperties}>
-                Seven ways to help, <span className="gd-highlight">one team you know</span>
+                Ten ways to help, <span className="gd-highlight">one team you know</span>
               </h1>
               <p className="gd-lead gd-enter" style={{ "--i": 2 } as React.CSSProperties}>
                 Use one service or mix a few. Whatever you choose, it&apos;s shaped around your plan, your goals and your
@@ -36,7 +36,7 @@ export default function ServicesPage() {
               </p>
               <div className="gd-row gd-enter l-hero__actions" style={{ "--i": 3 } as React.CSSProperties}>
                 <a className="gd-btn gd-btn--accent gd-btn--lg" href="#all-services">
-                  See all seven <Icon name="arrow-right" />
+                  See all ten <Icon name="arrow-right" />
                 </a>
                 <a className="gd-btn gd-btn--secondary gd-btn--lg" href={site.phone.href}>
                   <Icon name="phone" /> {site.phone.display}

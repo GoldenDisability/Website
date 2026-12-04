@@ -15,6 +15,8 @@ const needs = [
   { id: "travel", label: "Getting to appointments, work or activities", services: ["travel-and-transport"] },
   { id: "new", label: "Building confidence and trying new things", services: ["innovative-community-participation"] },
   { id: "group", label: "A regular group or program to belong to", services: ["group-centre-activities"] },
+  { id: "home-living", label: "Help living in a shared home", services: ["supported-independent-living", "daily-tasks-in-shared-living"] },
+  { id: "change", label: "A big change coming up, like leaving school or moving", services: ["life-transition-support"] },
   { id: "other", label: "Something else", services: [] as string[] },
   { id: "unsure", label: "Not sure yet", services: [] as string[] },
 ];

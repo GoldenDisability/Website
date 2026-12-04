@@ -13,7 +13,7 @@ export function StatBand() {
         </div>
         <div className="gd-stats">
           <div className="gd-stat gd-scroll-reveal">
-            <span className="gd-stat__value">7</span>
+            <span className="gd-stat__value">10</span>
             <span className="gd-stat__label">NDIS services from one small, consistent team</span>
           </div>
           <div className="gd-stat gd-scroll-reveal">

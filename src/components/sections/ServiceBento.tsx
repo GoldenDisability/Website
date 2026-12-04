@@ -13,6 +13,9 @@ const layout: Tile[] = [
   { slug: "daily-living-and-life-skills", variant: "plain" },
   { slug: "travel-and-transport", variant: "brand" },
   { slug: "innovative-community-participation", variant: "plain" },
+  { slug: "supported-independent-living", variant: "brand" },
+  { slug: "daily-tasks-in-shared-living", variant: "plain" },
+  { slug: "life-transition-support", variant: "plain" },
   // Wide tile stays a colour block: a portrait photo stretched to 21:9 crops badly.
   { slug: "group-centre-activities", variant: "wide-gold" },
 ];
@@ -37,7 +40,7 @@ export function ServiceBento() {
           <p className="gd-eyebrow">Our services</p>
           <h2 id="services-title">Support for everyday life, at home and out in the world</h2>
           <p className="gd-lead gd-muted">
-            Seven NDIS services, one small team. Mix and match them to suit your plan, your goals and your week.
+            Ten NDIS services, one small team. Mix and match them to suit your plan, your goals and your week.
           </p>
         </div>
         <div className="gd-bento">
