@@ -12,7 +12,7 @@ export const allPathways: Path[] = [
 ];
 
 export function Pathways({
-  title = "Other ways we can help",
+  title = "More ways to connect",
   eyebrow,
   skip,
   tone = "page",

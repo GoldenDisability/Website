@@ -1,7 +1,6 @@
 import { Icon, type IconName } from "../Icon";
 import { PhotoPlaceholder } from "../Placeholder";
 import { homePhotos } from "@/content/photos";
-import { site } from "@/content/site";
 
 const promises: { icon: IconName; title: string; text: string }[] = [
   { icon: "users", title: "The same faces, every visit", text: "You meet your support workers before support starts, and we keep the same people with you wherever we can." },
@@ -40,12 +39,6 @@ export function WhyUs() {
             </ul>
           </div>
         </div>
-        <figure className="l-vision">
-          <blockquote>
-            <p>{site.vision}</p>
-          </blockquote>
-          <figcaption>Our vision</figcaption>
-        </figure>
       </div>
     </section>
   );

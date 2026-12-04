@@ -4,6 +4,7 @@ import { Icon } from "@/components/Icon";
 import { Island } from "@/components/Island";
 import { ReferralForm } from "@/components/forms/ReferralForm";
 import { PageHero } from "@/components/sections/PageHero";
+import { Pathways } from "@/components/sections/Pathways";
 import { site } from "@/content/site";
 import { services, servicePath } from "@/content/services";
 
@@ -74,6 +75,8 @@ export default function ReferPage() {
           </Island>
         </div>
       </section>
+
+      <Pathways skip="/refer" title="More ways to connect" />
     </>
   );
 }

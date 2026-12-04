@@ -77,14 +77,21 @@ export default function ContactPage() {
                     <Link href="/schedule-a-callback">Pick a day and time for a callback</Link>
                   </span>
                 </div>
+                <div>
+                  <Icon name="languages" />
+                  <span>
+                    <strong>Need an interpreter?</strong>
+                    Call TIS National on <a href="tel:131450">131 450</a> and ask them to call us.
+                  </span>
+                </div>
+                <div>
+                  <Icon name="ear" />
+                  <span>
+                    <strong>Deaf, hard of hearing or speech impaired?</strong>
+                    Use the <a href="https://www.accesshub.gov.au/about-the-nrs" rel="noopener">National Relay Service</a> and ask for {site.phone.display}.
+                  </span>
+                </div>
               </div>
-              <p className="l-note l-reach__access">
-                <Icon name="languages" size="sm" /> Need an interpreter? Call TIS National on{" "}
-                <a href="tel:131450">131 450</a> and ask them to call us.
-                <br />
-                <Icon name="ear" size="sm" /> Deaf, hard of hearing or speech impaired? Use the{" "}
-                <a href="https://www.accesshub.gov.au/about-the-nrs" rel="noopener">National Relay Service</a>.
-              </p>
             </div>
             <Island name="ContactForm"><ContactForm /></Island>
           </div>
