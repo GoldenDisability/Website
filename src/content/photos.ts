@@ -40,17 +40,16 @@ export const servicePhotos: Record<string, { hero: Photo; day: Photo }> = {
     hero: { src: "/photos/group-centre.webp", alt: "An older woman laughing as she paints during a group art session" },
     day: { src: "/photos/group-centre-day.webp", alt: "A support worker and a boy cooking a colourful meal together" },
   },
-  // Illustrative: reuses supplied photos until photos for these services arrive.
   "supported-independent-living": {
-    hero: { src: "/photos/household-day.webp", alt: "A support worker and a young woman folding laundry together at home" },
-    day: { src: "/photos/personal-care.webp", alt: "A support worker and an older woman cooking together at the stove" },
+    hero: { src: "/photos/sil.webp", alt: "Housemates and a support worker laughing together over a shared evening meal at home" },
+    day: { src: "/photos/sil-day.webp", alt: "A young man and a support worker cooking dinner together in a shared home kitchen" },
   },
   "daily-tasks-in-shared-living": {
-    hero: { src: "/photos/life-skills.webp", alt: "A man chopping vegetables in a kitchen while a support worker encourages him" },
-    day: { src: "/photos/household.webp", alt: "Two women planting seedlings together in a garden bed" },
+    hero: { src: "/photos/shared-living.webp", alt: "A woman in a wheelchair, a support worker with a cup of tea and an older man chatting in a cosy lounge room" },
+    day: { src: "/photos/shared-living-day.webp", alt: "Two women laughing together while washing up at a kitchen sink, one using a walker" },
   },
   "life-transition-support": {
-    hero: { src: "/photos/life-skills-day.webp", alt: "A young person paying at a supermarket self-checkout with a support worker beside them" },
-    day: { src: "/photos/travel-day.webp", alt: "A support worker and a woman in a wheelchair waiting at a city tram stop" },
+    hero: { src: "/photos/transition.webp", alt: "Three young people looking at a map together outside a campus on an autumn day" },
+    day: { src: "/photos/transition-day.webp", alt: "A young woman in a café apron giving a thumbs-up on her first day while a support worker applauds" },
   },
 };
