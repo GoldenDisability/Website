@@ -77,6 +77,6 @@ export const contactFaq: FaqItem[] = [
   },
   {
     q: "I'm looking for a job. Should I use this form?",
-    a: "Please don't. This form is for people looking for support. To ask about work with us, email info@goldendisability.com.au with “Careers” in the subject line.",
+    a: "This form is for people looking for support. If you would like to work with us, you can apply on our Work with us page (goldendisability.com.au/work-with-us) and add your CV if you have one.",
   },
 ];

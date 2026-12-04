@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { Island } from "@/components/Island";
 import { VolunteerForm } from "@/components/forms/VolunteerForm";
@@ -55,8 +56,7 @@ export default function VolunteerPage() {
               ))}
             </ul>
             <p className="l-note" style={{ marginTop: 24 }}>
-              Looking for paid work instead? Email{" "}
-              <a href={`mailto:${site.email}?subject=Careers`}>{site.email}</a> with “Careers” in the subject line.
+              Looking for paid work instead? <Link href="/work-with-us">Apply for a support worker role</Link>.
             </p>
           </div>
           <Island name="VolunteerForm">

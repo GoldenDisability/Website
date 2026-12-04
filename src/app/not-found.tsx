@@ -15,7 +15,7 @@ export default function NotFound() {
         eyebrow="Sorry about that"
         title="We can’t find that page,"
         golden="but we can help"
-        lead="The link may be old or mistyped. Try one of these, or call us and a real person will help."
+        lead="The link may be old or mistyped. Try one of these, or call us and someone from our team will help."
       >
         <div className="gd-row">
           <Link className="gd-btn gd-btn--accent" href="/">

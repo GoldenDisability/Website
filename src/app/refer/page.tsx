@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function ReferPage() {
   const facts = [
     { icon: "shield-check" as const, title: "Registered NDIS provider", text: "We work with NDIA-managed, plan-managed and self-managed participants." },
-    { icon: "clock" as const, title: "We call you back", text: "A real person rings to confirm capacity and talk through goals." },
+    { icon: "clock" as const, title: "We call you back", text: "Someone from our team rings to confirm capacity and talk through goals." },
     { icon: "users" as const, title: "A consistent team", text: "The same small group of workers, matched to the participant." },
     { icon: "file-text" as const, title: "Clear reporting", text: "Progress notes and plan-review reports when you need them." },
   ];

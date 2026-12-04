@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function CallbackPage() {
   const facts = [
     { icon: "calendar" as const, title: "You choose when", text: "Today, tomorrow or another day: morning, afternoon or evening." },
-    { icon: "users" as const, title: "A real person calls", text: "Someone from our small team, not a call centre." },
+    { icon: "users" as const, title: "Someone from our team calls", text: "A member of our small team, not a call centre." },
     { icon: "clock" as const, title: "About 15 minutes", text: "We listen, answer your questions and explain your options." },
     { icon: "hand-heart" as const, title: "Free, no obligation", text: "You decide if and when to go ahead." },
   ];

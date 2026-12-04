@@ -69,7 +69,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 </a>
               </div>
               <p className="l-funded gd-enter" style={{ "--i": 4 } as React.CSSProperties}>
-                Funded under: <strong>{s.budget}, {s.category}</strong>
+                Covered by your NDIS plan: <strong>{s.budget}, {s.category}</strong>
               </p>
               <TrustRow />
             </div>
@@ -148,13 +148,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      {/* 4. How it's funded */}
+      {/* 4. Using your NDIS plan */}
       <section className="gd-section gd-section--lavender" aria-labelledby="funding-title">
         <div className="gd-container">
           <div className="l-funding">
             <div>
-              <p className="gd-eyebrow">How it&apos;s funded</p>
-              <h2 id="funding-title">Paying for it with your NDIS plan</h2>
+              <p className="gd-eyebrow">Using your NDIS plan</p>
+              <h2 id="funding-title">Your NDIS plan covers our support</h2>
+              <p className="gd-lead" style={{ marginTop: 12 }}>You use the funding in your plan. You don&apos;t pay us out of your own pocket.</p>
               <ul className="l-checklist" style={{ marginTop: 24 }}>
                 {s.fundingNotes.map((x) => (
                   <li key={x}>
@@ -173,11 +174,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <ul className="l-manage">
                 <li>
                   <strong>Self-managed</strong>
-                  <span>You pay our invoices and claim back from the NDIS. You stay fully in control.</span>
+                  <span>You manage your own funds and stay fully in control. We send invoices that you pay from your NDIS funding.</span>
                 </li>
                 <li>
                   <strong>Plan-managed</strong>
-                  <span>Your plan manager pays our invoices from your budget. Less paperwork for you.</span>
+                  <span>Your plan manager pays our invoices from your plan. Less paperwork for you.</span>
                 </li>
                 <li>
                   <strong>NDIA-managed (agency-managed)</strong>
@@ -199,7 +200,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <p className="gd-eyebrow">Get started</p>
             <h2 id="enquire-title">Ask about {s.name.toLowerCase()}</h2>
             <p className="gd-muted">
-              Three short steps, and a real person gets back to you. Support coordinators can{" "}
+              Three short steps, and someone from our team will be in contact with you. Support coordinators can{" "}
               <Link href="/refer">use our referral form</Link>.
             </p>
           </div>

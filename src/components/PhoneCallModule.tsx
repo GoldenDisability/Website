@@ -3,7 +3,7 @@ import { Icon } from "./Icon";
 import { FactText } from "./Placeholder";
 import { site } from "@/content/site";
 
-/** PhoneCallModule: real person, one tap away. */
+/** PhoneCallModule: our team, one tap away. */
 export function PhoneCallModule({ callbackHref = "/contact#book-a-call" }: { callbackHref?: string }) {
   return (
     <div className="l-aside-stack">
@@ -12,7 +12,7 @@ export function PhoneCallModule({ callbackHref = "/contact#book-a-call" }: { cal
           <Icon name="phone" />
         </span>
         <div className="gd-call__text">
-          <p>Talk to a real person</p>
+          <p>Talk to our team</p>
           <a className="gd-call__number" href={site.phone.href}>
             {site.phone.display}
           </a>

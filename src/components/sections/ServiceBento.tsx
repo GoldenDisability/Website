@@ -7,15 +7,15 @@ import { getService, servicePath } from "@/content/services";
 type Tile = { slug: string; variant: "hero-photo" | "gold-half" | "half" | "plain" | "brand" | "wide-photo" | "wide-gold"; photo?: string };
 
 const layout: Tile[] = [
-  { slug: "personal-care-and-daily-living", variant: "hero-photo", photo: "Cooking breakfast together in a home kitchen" },
-  { slug: "community-participation", variant: "gold-half" },
-  { slug: "household-tasks-and-gardening", variant: "half" },
-  { slug: "daily-living-and-life-skills", variant: "plain" },
-  { slug: "travel-and-transport", variant: "brand" },
+  { slug: "supported-independent-living", variant: "hero-photo", photo: "Housemates and a support worker sharing a meal at home" },
+  { slug: "daily-tasks-in-shared-living", variant: "gold-half" },
+  { slug: "personal-care-and-daily-living", variant: "half" },
+  { slug: "household-tasks-and-gardening", variant: "plain" },
+  { slug: "community-participation", variant: "brand" },
   { slug: "innovative-community-participation", variant: "plain" },
-  { slug: "supported-independent-living", variant: "brand" },
-  { slug: "daily-tasks-in-shared-living", variant: "plain" },
-  { slug: "life-transition-support", variant: "plain" },
+  { slug: "daily-living-and-life-skills", variant: "plain" },
+  { slug: "life-transition-support", variant: "brand" },
+  { slug: "travel-and-transport", variant: "plain" },
   // Wide tile stays a colour block: a portrait photo stretched to 21:9 crops badly.
   { slug: "group-centre-activities", variant: "wide-gold" },
 ];

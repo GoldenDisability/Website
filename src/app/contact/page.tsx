@@ -28,7 +28,7 @@ export default function ContactPage() {
       <PageHero
         crumbs={[{ href: "/", label: "Home" }, { label: "Contact" }]}
         eyebrow="Contact us"
-        title="Talk to a real person"
+        title="Talk to our team"
         golden="about what you need"
         lead="Choose whatever's easiest for you. Your first chat is free, and there's no obligation."
       />

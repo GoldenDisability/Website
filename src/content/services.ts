@@ -46,6 +46,124 @@ export type Service = {
 
 export const services: Service[] = [
   {
+    slug: "supported-independent-living",
+    name: "Supported independent living",
+    officialName: "Supported Independent Living (SIL)",
+    icon: "building",
+    tagline: "Support in a shared home, so you can live independently, your way.",
+    metaDescription:
+      "NDIS Supported Independent Living (SIL) in Melbourne: help with daily life in a shared home, from a small, consistent team. Call 1800 781 087.",
+    budget: "Core Supports",
+    category: "Supported Independent Living",
+    heroPhrase: "home of your own",
+    heroLead:
+      "Help with daily life in a shared home, so you can live as independently as you want to, with people you choose and a team you know.",
+    heroPhoto: "Housemates and a support worker sharing a relaxed evening meal at home",
+    dayIntro:
+      "Supported Independent Living (SIL) is help with everyday tasks in a home you share with others. The support is built around you and your housemates, so the house feels like a home, not a service.",
+    dayExamples: [
+      "Help with personal care and getting ready each day",
+      "Planning, shopping for and cooking meals, together or with support",
+      "Keeping the home clean, tidy and comfortable",
+      "Support to take medication and get to health appointments",
+      "Building skills so you can do more for yourself over time",
+      "Overnight support if your plan includes it, so help is there when you need it",
+    ],
+    dayPhoto: "Housemates and a support worker preparing dinner in a shared kitchen",
+    whoIntro:
+      "SIL is for NDIS participants who need regular help at home and whose plan includes Supported Independent Living funding. It suits people who want to live in a shared home, away from the family home, with the right level of support.",
+    whoList: [
+      "Your NDIS plan includes Supported Independent Living funding",
+      "You need help with daily tasks at home, some or most of the day",
+      "You would like to live with others, in a home that suits you",
+      "You and your family want a clear, consistent support team",
+    ],
+    fundingNotes: [
+      "SIL is covered by the Core Supports part of your plan. It covers the support you receive at home. Rent and groceries are separate.",
+      "Whether you are funded for SIL is decided by the NDIA. We can talk you through what to ask for and what evidence helps.",
+      "Everything is agreed in a written service agreement, including the roster, costs and how to make changes.",
+    ],
+    faqs: [
+      {
+        q: "Do you pay for my housing?",
+        a: "No. SIL funding pays for the support you get at home. Rent and household costs are separate, and some people also have funding for specialist housing. We can explain how these fit together.",
+      },
+      {
+        q: "Is a place available?",
+        a: "Availability changes. Call us on 1800 781 087 or send an enquiry and we will tell you honestly what we can offer and when.",
+      },
+      {
+        q: "Can I choose who I live with?",
+        a: "Your say matters. We talk with you and your family about who you would live with and what suits your lifestyle before anything is agreed.",
+      },
+      {
+        q: "Can I get SIL if it is not in my plan?",
+        a: "SIL has to be in your NDIS plan. If it is not, we can help you work out what to discuss at your plan review.",
+      },
+    ],
+    storyContext: "A participant or family member describing the move into a shared home",
+    related: ["daily-tasks-in-shared-living", "personal-care-and-daily-living", "daily-living-and-life-skills"],
+  },
+  {
+    slug: "daily-tasks-in-shared-living",
+    name: "Daily tasks in shared living",
+    officialName: "Assistance with daily life tasks in a group or shared living arrangement",
+    icon: "heart",
+    tagline: "Everyday help in a shared home, shaped around you and your housemates.",
+    metaDescription:
+      "NDIS daily tasks in shared living in Melbourne: help with cooking, cleaning, personal care and routines in a group home. Call 1800 781 087.",
+    budget: "Core Supports",
+    category: "Assistance with Daily Life",
+    heroPhrase: "at home together",
+    heroLead:
+      "Everyday help in a shared home, so the house runs smoothly and everyone gets the support that suits them.",
+    heroPhoto: "Support worker and two housemates chatting while setting the table",
+    dayIntro:
+      "When you share a home, daily life has more moving parts. We help with the everyday tasks, at a pace and in a way that works for you and the people you live with.",
+    dayExamples: [
+      "Help with personal care and routines, morning and evening",
+      "Cooking and sharing meals, with everyone's tastes in mind",
+      "Laundry, cleaning and keeping shared spaces comfortable",
+      "Reminders and support with medication, as set out in your plan",
+      "Getting to appointments, shops and activities",
+      "Helping housemates get along and have a say in how the house runs",
+    ],
+    dayPhoto: "Housemates and a support worker doing the washing up together",
+    whoIntro:
+      "This support is for people who live in a group or shared home and need regular help with daily tasks. It is different from Supported Independent Living: it is everyday help in your home, funded from your Core Supports.",
+    whoList: [
+      "You live in a shared home or group arrangement",
+      "You want help with daily tasks, from a little to a lot",
+      "You would like a steady team who knows you and your housemates",
+      "You or your family want clear updates and someone to call",
+    ],
+    fundingNotes: [
+      "Support for daily tasks in a shared home is usually covered by the Assistance with Daily Life part of your Core Supports funding.",
+      "Some support hours can be shared between housemates, which can help your plan go further.",
+      "Hours, rates and how support is shared are agreed in a written service agreement.",
+    ],
+    faqs: [
+      {
+        q: "Is this the same as SIL?",
+        a: "No. SIL is a specific funded support for people who need ongoing help at home. Daily tasks in shared living is everyday help with tasks like cooking, cleaning and personal care. We can help you work out which fits your plan.",
+      },
+      {
+        q: "Do I need to move to use this support?",
+        a: "No. If you already live in a shared home, we can come to you. Talk to us if you are thinking about a move.",
+      },
+      {
+        q: "Can housemates share support hours?",
+        a: "Sometimes. It depends on your plans and what everyone agrees to. We will talk it through with you.",
+      },
+      {
+        q: "Who will support me?",
+        a: "A small, consistent team, so you are not explaining yourself to someone new each visit.",
+      },
+    ],
+    storyContext: "A participant or housemate describing how shared support works in their home",
+    related: ["supported-independent-living", "personal-care-and-daily-living", "household-tasks-and-gardening"],
+  },
+  {
     slug: "personal-care-and-daily-living",
     name: "Personal care and daily living",
     officialName: "Assistance with daily personal activities",
@@ -79,9 +197,9 @@ export const services: Service[] = [
       "You or your family want clear updates and someone to call if plans change",
     ],
     fundingNotes: [
-      "Personal care is usually paid from the Assistance with Daily Life part of your Core Supports budget.",
+      "Personal care is usually covered by the Assistance with Daily Life part of your Core Supports funding.",
       "Core funding is flexible, so you can often move it between Core support types to suit your week.",
-      "We charge within the NDIS Pricing Arrangements and Price Limits, and agree everything with you in a written service agreement first.",
+      "Our prices stay within the NDIS Pricing Arrangements and Price Limits, and we agree everything with you in a written service agreement first.",
     ],
     faqs: [
       {
@@ -138,7 +256,7 @@ export const services: Service[] = [
       "You want the same worker who knows where things live in your home",
     ],
     fundingNotes: [
-      "Household tasks are usually paid from the Assistance with Daily Life part of your Core Supports budget.",
+      "Household tasks are usually covered by the Assistance with Daily Life part of your Core Supports funding.",
       "Some heavier garden jobs may need a specialist service. We will tell you honestly if a job is outside what we do.",
       "Everything is agreed in a written service agreement before we start, with prices within NDIS price limits.",
     ],
@@ -197,7 +315,7 @@ export const services: Service[] = [
       "You want to build confidence to do more things on your own over time",
     ],
     fundingNotes: [
-      "This support is usually paid from the Assistance with Social, Economic and Community Participation part of your Core Supports budget.",
+      "This support is usually covered by the Assistance with Social, Economic and Community Participation part of your Core Supports funding.",
       "Activity costs such as tickets, entry fees or meals are not covered by the NDIS. You pay for your own, and we talk about the worker's costs up front.",
       "Getting to and from activities may use your transport funding. We will explain how this works for your plan.",
     ],
@@ -256,7 +374,7 @@ export const services: Service[] = [
       "You like having a clear plan and seeing how you are going",
     ],
     fundingNotes: [
-      "This support is usually paid from the Increased Social and Community Participation part of your Capacity Building budget.",
+      "This support is usually covered by the Increased Social and Community Participation part of your Capacity Building funding.",
       "Capacity Building funding is tied to the goals in your plan, so we link each program to those goals.",
       "Before we start, we agree the program, costs and how we will report your progress in a written service agreement.",
     ],
@@ -315,7 +433,7 @@ export const services: Service[] = [
       "You want regular progress updates for your plan review",
     ],
     fundingNotes: [
-      "Life skills support is usually paid from the Improved Daily Living part of your Capacity Building budget.",
+      "Life skills support is usually covered by the Improved Daily Living part of your Capacity Building funding.",
       "Because Capacity Building funding is goal-based, we set clear goals with you and track progress for your plan review.",
       "We agree hours, prices and reporting in a written service agreement before we start.",
     ],
@@ -339,6 +457,65 @@ export const services: Service[] = [
     ],
     storyContext: "A participant or parent describing a first time doing something independently",
     related: ["personal-care-and-daily-living", "travel-and-transport", "household-tasks-and-gardening"],
+  },
+  {
+    slug: "life-transition-support",
+    name: "Life transition support",
+    officialName: "Life transition planning, including mentoring, peer support and individual skill development",
+    icon: "compass",
+    tagline: "Steady help through big changes, like leaving school, moving or starting work.",
+    metaDescription:
+      "NDIS life transition support in Melbourne: help with big changes like leaving school, moving home or starting work. Call 1800 781 087.",
+    budget: "Capacity Building Supports",
+    category: "Improved Daily Living",
+    heroPhrase: "your next step",
+    heroLead:
+      "Big changes are easier with someone beside you. We help you plan the next step, build the skills you need and feel confident making it.",
+    heroPhoto: "Young adult and a support worker looking at a map and a plan together",
+    dayIntro:
+      "A life transition is any big change: leaving school, moving out, starting work or study, or changing how you live. We help you plan it, practise what you need and settle in, at a pace that feels right.",
+    dayExamples: [
+      "Talking through what you want next and turning it into a plan",
+      "Practising skills for the change, like travel training or managing money",
+      "Visiting a new place, course or workplace before you start",
+      "Support on the first days, so a new routine feels safe",
+      "Connecting with peers and mentors who have been through similar changes",
+      "Checking in afterwards and adjusting the plan if something is not working",
+    ],
+    dayPhoto: "Participant and a support worker practising a new route on public transport",
+    whoIntro:
+      "This support is for people facing a big change who want planned help to get through it. It suits young people leaving school, adults moving to new housing and anyone starting a new chapter.",
+    whoList: [
+      "You have a big change coming up, or one that has just happened",
+      "You want to build skills and confidence for the next step",
+      "Your plan includes Capacity Building funding",
+      "You would like support from someone who will see it through with you",
+    ],
+    fundingNotes: [
+      "Life transition support is usually covered by the Capacity Building Supports part of your plan.",
+      "It is time-limited by design: the aim is to build skills so you need less help over time.",
+      "Goals, hours and costs are agreed in a written service agreement, and we review them with you.",
+    ],
+    faqs: [
+      {
+        q: "What counts as a life transition?",
+        a: "Leaving school, moving out or into a new home, starting work or study, or any big change in how you live. If you are not sure it counts, ask us.",
+      },
+      {
+        q: "How long does support last?",
+        a: "It depends on the change and your goals. We agree a plan with you, check in often and finish when you feel ready.",
+      },
+      {
+        q: "Can my family be involved?",
+        a: "Yes, as much or as little as you like. You decide who is part of the plan.",
+      },
+      {
+        q: "Is it part of my NDIS plan?",
+        a: "It needs Capacity Building funding in your plan. If you are not sure, we can help you check or prepare for your plan review.",
+      },
+    ],
+    storyContext: "A participant or family member describing a big change and how it went",
+    related: ["daily-living-and-life-skills", "community-participation", "travel-and-transport"],
   },
   {
     slug: "travel-and-transport",
@@ -433,7 +610,7 @@ export const services: Service[] = [
       "Your family would value a few hours of reliable, safe support",
     ],
     fundingNotes: [
-      "Group and centre-based activities are usually paid from the Assistance with Social, Economic and Community Participation part of your Core Supports budget.",
+      "Group and centre-based activities are usually covered by the Assistance with Social, Economic and Community Participation part of your Core Supports funding.",
       "NDIS group rates depend on the size of the group. Some activities have a small materials cost, which we always tell you about first.",
       "Sessions, prices and any extra costs are agreed in a written service agreement.",
     ],
@@ -457,183 +634,6 @@ export const services: Service[] = [
     ],
     storyContext: "A participant or family member describing friendships made at the centre",
     related: ["community-participation", "innovative-community-participation", "travel-and-transport"],
-  },
-  {
-    slug: "supported-independent-living",
-    name: "Supported independent living",
-    officialName: "Supported Independent Living (SIL)",
-    icon: "building",
-    tagline: "Support in a shared home, so you can live independently, your way.",
-    metaDescription:
-      "NDIS Supported Independent Living (SIL) in Melbourne: help with daily life in a shared home, from a small, consistent team. Call 1800 781 087.",
-    budget: "Core Supports",
-    category: "Supported Independent Living",
-    heroPhrase: "home of your own",
-    heroLead:
-      "Help with daily life in a shared home, so you can live as independently as you want to, with people you choose and a team you know.",
-    heroPhoto: "Housemates and a support worker sharing a relaxed evening meal at home",
-    dayIntro:
-      "Supported Independent Living (SIL) is help with everyday tasks in a home you share with others. The support is built around you and your housemates, so the house feels like a home, not a service.",
-    dayExamples: [
-      "Help with personal care and getting ready each day",
-      "Planning, shopping for and cooking meals, together or with support",
-      "Keeping the home clean, tidy and comfortable",
-      "Support to take medication and get to health appointments",
-      "Building skills so you can do more for yourself over time",
-      "Overnight support if your plan includes it, so help is there when you need it",
-    ],
-    dayPhoto: "Housemates and a support worker preparing dinner in a shared kitchen",
-    whoIntro:
-      "SIL is for NDIS participants who need regular help at home and whose plan includes Supported Independent Living funding. It suits people who want to live in a shared home, away from the family home, with the right level of support.",
-    whoList: [
-      "Your NDIS plan includes Supported Independent Living funding",
-      "You need help with daily tasks at home, some or most of the day",
-      "You would like to live with others, in a home that suits you",
-      "You and your family want a clear, consistent support team",
-    ],
-    fundingNotes: [
-      "SIL is paid from the Core Supports part of your plan. It covers the support you receive at home, not rent or groceries.",
-      "Whether you are funded for SIL is decided by the NDIA. We can talk you through what to ask for and what evidence helps.",
-      "Everything is agreed in a written service agreement, including the roster, costs and how to make changes.",
-    ],
-    faqs: [
-      {
-        q: "Do you pay for my housing?",
-        a: "No. SIL funding pays for the support you get at home. Rent and household costs are separate, and some people also have funding for specialist housing. We can explain how these fit together.",
-      },
-      {
-        q: "Is a place available?",
-        a: "Availability changes. Call us on 1800 781 087 or send an enquiry and we will tell you honestly what we can offer and when.",
-      },
-      {
-        q: "Can I choose who I live with?",
-        a: "Your say matters. We talk with you and your family about who you would live with and what suits your lifestyle before anything is agreed.",
-      },
-      {
-        q: "Can I get SIL if it is not in my plan?",
-        a: "SIL has to be in your NDIS plan. If it is not, we can help you work out what to discuss at your plan review.",
-      },
-    ],
-    storyContext: "A participant or family member describing the move into a shared home",
-    related: ["daily-tasks-in-shared-living", "personal-care-and-daily-living", "daily-living-and-life-skills"],
-  },
-  {
-    slug: "daily-tasks-in-shared-living",
-    name: "Daily tasks in shared living",
-    officialName: "Assistance with daily life tasks in a group or shared living arrangement",
-    icon: "heart",
-    tagline: "Everyday help in a shared home, shaped around you and your housemates.",
-    metaDescription:
-      "NDIS daily tasks in shared living in Melbourne: help with cooking, cleaning, personal care and routines in a group home. Call 1800 781 087.",
-    budget: "Core Supports",
-    category: "Assistance with Daily Life",
-    heroPhrase: "at home together",
-    heroLead:
-      "Everyday help in a shared home, so the house runs smoothly and everyone gets the support that suits them.",
-    heroPhoto: "Support worker and two housemates chatting while setting the table",
-    dayIntro:
-      "When you share a home, daily life has more moving parts. We help with the everyday tasks, at a pace and in a way that works for you and the people you live with.",
-    dayExamples: [
-      "Help with personal care and routines, morning and evening",
-      "Cooking and sharing meals, with everyone's tastes in mind",
-      "Laundry, cleaning and keeping shared spaces comfortable",
-      "Reminders and support with medication, as set out in your plan",
-      "Getting to appointments, shops and activities",
-      "Helping housemates get along and have a say in how the house runs",
-    ],
-    dayPhoto: "Housemates and a support worker doing the washing up together",
-    whoIntro:
-      "This support is for people who live in a group or shared home and need regular help with daily tasks. It is different from Supported Independent Living: it is everyday help in your home, funded from your Core Supports.",
-    whoList: [
-      "You live in a shared home or group arrangement",
-      "You want help with daily tasks, from a little to a lot",
-      "You would like a steady team who knows you and your housemates",
-      "You or your family want clear updates and someone to call",
-    ],
-    fundingNotes: [
-      "Support for daily tasks in a shared home is usually paid from the Assistance with Daily Life part of your Core Supports budget.",
-      "Shared support can be a good use of funding, because some hours can be shared between housemates.",
-      "Hours, rates and how support is shared are agreed in a written service agreement.",
-    ],
-    faqs: [
-      {
-        q: "Is this the same as SIL?",
-        a: "No. SIL is a specific funded support for people who need ongoing help at home. Daily tasks in shared living is everyday help with tasks like cooking, cleaning and personal care. We can help you work out which fits your plan.",
-      },
-      {
-        q: "Do I need to move to use this support?",
-        a: "No. If you already live in a shared home, we can come to you. Talk to us if you are thinking about a move.",
-      },
-      {
-        q: "Can housemates share support hours?",
-        a: "Sometimes. It depends on your plans and what everyone agrees to. We will talk it through with you.",
-      },
-      {
-        q: "Who will support me?",
-        a: "A small, consistent team, so you are not explaining yourself to someone new each visit.",
-      },
-    ],
-    storyContext: "A participant or housemate describing how shared support works in their home",
-    related: ["supported-independent-living", "personal-care-and-daily-living", "household-tasks-and-gardening"],
-  },
-  {
-    slug: "life-transition-support",
-    name: "Life transition support",
-    officialName: "Life transition planning, including mentoring, peer support and individual skill development",
-    icon: "compass",
-    tagline: "Steady help through big changes, like leaving school, moving or starting work.",
-    metaDescription:
-      "NDIS life transition support in Melbourne: help with big changes like leaving school, moving home or starting work. Call 1800 781 087.",
-    budget: "Capacity Building Supports",
-    category: "Improved Daily Living",
-    heroPhrase: "your next step",
-    heroLead:
-      "Big changes are easier with someone beside you. We help you plan the next step, build the skills you need and feel confident making it.",
-    heroPhoto: "Young adult and a support worker looking at a map and a plan together",
-    dayIntro:
-      "A life transition is any big change: leaving school, moving out, starting work or study, or changing how you live. We help you plan it, practise what you need and settle in, at a pace that feels right.",
-    dayExamples: [
-      "Talking through what you want next and turning it into a plan",
-      "Practising skills for the change, like travel training or managing money",
-      "Visiting a new place, course or workplace before you start",
-      "Support on the first days, so a new routine feels safe",
-      "Connecting with peers and mentors who have been through similar changes",
-      "Checking in afterwards and adjusting the plan if something is not working",
-    ],
-    dayPhoto: "Participant and a support worker practising a new route on public transport",
-    whoIntro:
-      "This support is for people facing a big change who want planned help to get through it. It suits young people leaving school, adults moving to new housing and anyone starting a new chapter.",
-    whoList: [
-      "You have a big change coming up, or one that has just happened",
-      "You want to build skills and confidence for the next step",
-      "Your plan includes Capacity Building funding",
-      "You would like support from someone who will see it through with you",
-    ],
-    fundingNotes: [
-      "Life transition support is usually paid from the Capacity Building Supports part of your plan.",
-      "It is time-limited by design: the aim is to build skills so you need less help over time.",
-      "Goals, hours and costs are agreed in a written service agreement, and we review them with you.",
-    ],
-    faqs: [
-      {
-        q: "What counts as a life transition?",
-        a: "Leaving school, moving out or into a new home, starting work or study, or any big change in how you live. If you are not sure it counts, ask us.",
-      },
-      {
-        q: "How long does support last?",
-        a: "It depends on the change and your goals. We agree a plan with you, check in often and finish when you feel ready.",
-      },
-      {
-        q: "Can my family be involved?",
-        a: "Yes, as much or as little as you like. You decide who is part of the plan.",
-      },
-      {
-        q: "Is it part of my NDIS plan?",
-        a: "It needs Capacity Building funding in your plan. If you are not sure, we can help you check or prepare for your plan review.",
-      },
-    ],
-    storyContext: "A participant or family member describing a big change and how it went",
-    related: ["daily-living-and-life-skills", "community-participation", "travel-and-transport"],
   },
 ];
 

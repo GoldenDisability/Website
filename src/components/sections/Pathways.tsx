@@ -8,6 +8,7 @@ export const allPathways: Path[] = [
   { href: "/contact#enquire", icon: "hand-heart", title: "Get support", text: "For yourself or someone you care for. Tell us what would help.", cta: "Get in touch" },
   { href: "/schedule-a-callback", icon: "calendar", title: "Schedule a callback", text: "Pick a day and time, and we’ll ring you.", cta: "Book a call" },
   { href: "/refer", icon: "file-text", title: "Make a referral", text: "Support coordinators and professionals: a two-minute form.", cta: "Refer someone" },
+  { href: "/work-with-us", icon: "briefcase", title: "Work with us", text: "Apply for a paid support worker role. Add your CV if you have one.", cta: "Apply now" },
   { href: "/become-a-volunteer", icon: "heart", title: "Become a volunteer", text: "Share a few hours and make a real difference.", cta: "Join us" },
 ];
 

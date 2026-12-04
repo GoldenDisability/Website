@@ -28,6 +28,8 @@ export type Enquiry = {
   callbackTime: string;
   page: string;
   receivedAt: string;
+  /** Extra labelled answers (job applications). */
+  extra?: [label: string, value: string][];
 };
 
 const KIND: Record<string, { label: string; subject: string }> = {
@@ -37,6 +39,7 @@ const KIND: Record<string, { label: string; subject: string }> = {
   referral: { label: "Referral", subject: "New referral" },
   volunteer: { label: "Volunteer registration", subject: "New volunteer" },
   newsletter: { label: "Newsletter sign-up", subject: "Newsletter sign-up" },
+  application: { label: "Job application", subject: "New job application" },
 };
 
 const AUDIENCE: Record<string, string> = {
@@ -75,6 +78,7 @@ function sections(e: Enquiry): Section[] {
   ];
   const out: Section[] = [
     { title: "Who", rows: who.filter(has) },
+    { title: "Application", rows: (e.extra ?? []).filter(has) },
     { title: "What they need", rows: need.filter(has) },
     { title: "When to call", rows: when.filter(has) },
     { title: "Their message", rows: ([["", e.message]] as Row[]).filter(has) },
@@ -89,7 +93,7 @@ export function subjectFor(e: Enquiry): string {
   const detail =
     e.kind === "referral" ? [e.organisation, e.suburb].filter(Boolean).join(", ")
     : e.kind === "enquiry" ? e.services[0] ?? ""
-    : e.kind === "volunteer" ? e.role
+    : e.kind === "volunteer" || e.kind === "application" ? e.role
     : e.kind === "callback" ? [e.callbackDay, e.callbackTime.replace(/\s*\([^)]*\)/g, "")].filter(Boolean).join(" ")
     : "";
   return `${urgent}${k.subject}: ${e.name}${detail ? ` (${detail})` : ""}`.replace(/\s+/g, " ").trim();
@@ -139,7 +143,9 @@ export function renderHtml(e: Enquiry): string {
 }
 
 /** Sends the enquiry email. Returns false (never throws) when it could not be delivered. */
-export async function sendEnquiryEmail(e: Enquiry): Promise<{ ok: boolean; configured: boolean }> {
+export type EmailAttachment = { filename: string; content: string /* base64 */ };
+
+export async function sendEnquiryEmail(e: Enquiry, attachments: EmailAttachment[] = []): Promise<{ ok: boolean; configured: boolean }> {
   const key = process.env.RESEND_API_KEY ?? process.env.Resend;
   if (!key) return { ok: false, configured: false };
   const to = process.env.ENQUIRY_TO || "info@goldendisability.com.au";
@@ -156,6 +162,7 @@ export async function sendEnquiryEmail(e: Enquiry): Promise<{ ok: boolean; confi
         subject: subjectFor(e),
         html: renderHtml(e),
         text: renderText(e),
+        ...(attachments.length ? { attachments } : {}),
       }),
       signal: AbortSignal.timeout(10_000),
     });

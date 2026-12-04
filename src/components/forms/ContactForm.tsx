@@ -89,7 +89,7 @@ export function ContactForm() {
     return (
       <div className="gd-form-panel" ref={done} tabIndex={-1}>
         <SentMessage title={`Thanks, ${v.name.split(" ")[0]}. We've got your message.`}>
-          A real person will be in touch soon. If it&apos;s urgent, call{" "}
+          Someone from our team will be in contact with you soon. If it&apos;s urgent, call{" "}
           <a href={site.phone.href}>{site.phone.display}</a>.
         </SentMessage>
       </div>
@@ -101,7 +101,7 @@ export function ContactForm() {
       <div className="gd-form-panel__head">
         <h2 id="cf-title" style={{ fontSize: 30 }}>Or we can get in touch with you</h2>
         <p className="gd-muted" style={{ margin: 0 }}>
-          Leave your details and a real person will call or email you back.
+          Leave your details and someone from our team will be in contact with you.
         </p>
       </div>
       <ErrorSummary errors={errors} labels={labels} ref={summary} />

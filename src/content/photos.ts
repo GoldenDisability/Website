@@ -41,7 +41,7 @@ export const servicePhotos: Record<string, { hero: Photo; day: Photo }> = {
     day: { src: "/photos/group-centre-day.webp", alt: "A support worker and a boy cooking a colourful meal together" },
   },
   "supported-independent-living": {
-    hero: { src: "/photos/sil.webp", alt: "Housemates and a support worker laughing together over a shared evening meal at home" },
+    hero: { src: "/photos/sil-hero.webp", alt: "Housemates, one in a power wheelchair, and a support worker chatting and laughing over a shared evening meal at home" },
     day: { src: "/photos/sil-day.webp", alt: "A young man and a support worker cooking dinner together in a shared home kitchen" },
   },
   "daily-tasks-in-shared-living": {

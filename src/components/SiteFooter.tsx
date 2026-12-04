@@ -41,8 +41,7 @@ export function SiteFooter() {
               <li><Link href="/about">About us</Link></li>
               <li><Link href="/faq">FAQ</Link></li>
               <li><Link href="/feedback">Feedback and complaints</Link></li>
-              {/* Jobseekers (ICP 4) get their own route so they don't use the enquiry forms. TODO(content): replace with /careers once built. */}
-              <li><a href={`mailto:${site.email}?subject=Careers`}>Work with us</a></li>
+              <li><Link href="/work-with-us">Work with us</Link></li>
               <li>
                 <a href="https://www.ndiscommission.gov.au/" rel="noopener">
                   NDIS Quality and Safeguards Commission

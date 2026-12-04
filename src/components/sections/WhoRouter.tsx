@@ -16,7 +16,7 @@ const ways: Way[] = [
   { icon: "compass", who: "I’m new to the NDIS", go: "Plain-language answers, no plan needed", href: "/faq#getting-started" },
   { icon: "calendar", who: "I’d like you to call me", go: "Pick a day and time", href: "/schedule-a-callback" },
   { icon: "heart", who: "I want to volunteer", go: "Share a few hours with us", href: "/become-a-volunteer" },
-  { icon: "briefcase", who: "I’m looking for work", go: "Email us about careers", href: `mailto:${site.email}?subject=Careers`, external: true },
+  { icon: "briefcase", who: "I’m looking for work", go: "Apply for a support worker role", href: "/work-with-us" },
 ];
 
 export function WhoRouter() {
