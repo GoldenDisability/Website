@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { NdisBadge } from "../NdisBadge";
 import { Icon } from "../Icon";
 import { Six } from "../Motifs";
 import { PhotoPlaceholder } from "../Placeholder";
@@ -58,9 +57,7 @@ export function HomeHero() {
                 <span aria-hidden="true">·</span> Support available 24/7
               </span>
             </div>
-            <div className="gd-enter" style={{ "--i": 9 } as React.CSSProperties}>
-              <NdisBadge size="sm" />
-            </div>
+
           </div>
           <div className="l-hero__media l-hero__media--signature">
             <div className="gd-arch-wrap">

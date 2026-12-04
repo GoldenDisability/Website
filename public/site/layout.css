@@ -941,8 +941,8 @@ html[data-a11y-contrast="light"] .l-totop { border: 2px solid #111111; }
 /* "(optional …)" notes inside bold labels/legends stay regular weight. */
 .gd-fieldset legend .gd-muted, .gd-label .gd-muted, label .gd-muted { font-weight: 400; }
 
-/* Official Registered NDIS Provider mark: white card so the artwork stays true on dark and light. */
-.l-ndis { display: inline-block; background: #fff; border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); line-height: 0; }
-.l-ndis img { display: block; height: auto; width: 100%; }
-.l-ndis--md { width: min(240px, 100%); }
-.l-ndis--sm { width: min(200px, 100%); margin-top: var(--space-5); border: 1px solid var(--border-subtle); }
+/* Official NDIS mark: the round logo plus live text, so no white box on the dark footer. */
+.l-ndis { display: flex; align-items: center; gap: var(--space-4); margin-block: var(--space-2); }
+.l-ndis img { width: 72px; height: 72px; flex: none; }
+.l-ndis p { margin: 0; line-height: 1.35; color: var(--text-on-brand-muted); font-size: 15px; }
+.l-ndis strong { display: block; color: var(--text-on-brand); font-size: 18px; }
