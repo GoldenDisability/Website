@@ -937,3 +937,6 @@ html[data-a11y-contrast="light"] .l-totop { border: 2px solid #111111; }
   .l-contact__form { grid-area: form; }
   .l-contact__info { grid-area: info; }
 }
+
+/* "(optional …)" notes inside bold labels/legends stay regular weight. */
+.gd-fieldset legend .gd-muted, .gd-label .gd-muted, label .gd-muted { font-weight: 400; }
