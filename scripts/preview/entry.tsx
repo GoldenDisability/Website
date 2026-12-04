@@ -2,6 +2,7 @@
 import { createRoot, type Root } from "react-dom/client";
 import type { ComponentType } from "react";
 import { A11yTools } from "@/components/A11yTools";
+import { BackToTop } from "@/components/BackToTop";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { CallbackForm } from "@/components/forms/CallbackForm";
@@ -14,7 +15,7 @@ import { SupportFinder } from "@/components/sections/SupportFinder";
 (window as unknown as { __GD_PREVIEW__: boolean }).__GD_PREVIEW__ = true;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const registry: Record<string, ComponentType<any>> = { A11yTools, CallbackForm, ContactForm, EnquiryForm, Journey, NewsletterForm, ReferralForm, SupportFinder, VolunteerForm };
+const registry: Record<string, ComponentType<any>> = { A11yTools, BackToTop, CallbackForm, ContactForm, EnquiryForm, Journey, NewsletterForm, ReferralForm, SupportFinder, VolunteerForm };
 const roots: Root[] = [];
 
 (window as unknown as { __gdMountIslands: (root: ParentNode) => void }).__gdMountIslands = (root) => {

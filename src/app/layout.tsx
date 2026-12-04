@@ -3,6 +3,7 @@ import { CallBar } from "@/components/CallBar";
 import { A11yTools, a11yScript } from "@/components/A11yTools";
 import { Island } from "@/components/Island";
 import { SiteFooter } from "@/components/SiteFooter";
+import { BackToTop } from "@/components/BackToTop";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/content/site";
 
@@ -73,6 +74,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </main>
           <SiteFooter />
           <CallBar />
+          <Island name="BackToTop">
+            <BackToTop />
+          </Island>
           <Island name="A11yTools">
             <A11yTools />
           </Island>
