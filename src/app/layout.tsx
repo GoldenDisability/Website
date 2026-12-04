@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 export const revalidate = 86400;
 
 export const viewport: Viewport = {
-  themeColor: "#140820",
+  themeColor: "#ffffff",
   colorScheme: "light",
 };
 

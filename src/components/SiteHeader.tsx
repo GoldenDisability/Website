@@ -1,8 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Island } from "./Island";
-import { ThemeToggle } from "./ThemeToggle";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -129,9 +127,6 @@ export function SiteHeader() {
             </ul>
           </nav>
           <div className="gd-header__actions">
-            <Island name="ThemeToggle">
-              <ThemeToggle />
-            </Island>
             <a className="gd-btn gd-btn--secondary gd-btn--sm gd-header__phone" href={site.phone.href}>
               <Icon name="phone" /> {site.phone.display}
             </a>

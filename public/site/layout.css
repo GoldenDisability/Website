@@ -658,24 +658,7 @@ html, body { overflow-x: clip; }
   .l-a11y__panel { top: auto; bottom: 84px; max-height: calc(100svh - 160px); border-radius: 0 var(--radius-md) 0 0; }
 }
 
-/* ---- Light / dark mode: a drawn sun that sets into a moon ---- */
-.l-theme {
-  display: inline-grid; place-items: center; width: var(--size-touch-min); height: var(--size-touch-min); padding: 0;
-  border: 2px solid var(--action-secondary-border); border-radius: 50%; background: transparent; color: var(--gold-600); cursor: pointer;
-  transition: background var(--duration-quick) var(--ease-soft), color var(--duration-quick) var(--ease-soft);
-}
-.l-theme:hover { background: var(--action-ghost-hover); }
-.l-theme:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
-.l-theme svg { width: 26px; height: 26px; overflow: visible; }
-.l-theme__body { transition: r 400ms var(--ease-out-expo); }
-.l-theme__bite { transform: translate(14px, -14px); transition: transform 500ms var(--ease-out-expo); }
-.l-theme__rays { transform-origin: 16px 16px; transition: transform 500ms var(--ease-out-expo), opacity 300ms ease; }
-.l-theme[aria-pressed="true"] { color: var(--gold-200); }
-.l-theme[aria-pressed="true"] .l-theme__body { r: 9.5px; }
-.l-theme[aria-pressed="true"] .l-theme__bite { transform: translate(0, 0); }
-.l-theme[aria-pressed="true"] .l-theme__rays { transform: rotate(90deg) scale(.4); opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .l-theme *, .l-a11y__trigger { transition: none !important; } }
-@media (max-width: 1023px) { .gd-header__actions .l-theme { width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .l-a11y__trigger { transition: none !important; } }
 
 .l-utility-a11y { background: none; border: 0; padding: 0; font: inherit; color: var(--text-on-brand); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 @media (max-width: 1023px) { .gd-header__utility .l-utility-a11y, .gd-header__utility .l-utility-a11y + span { display: none; } }
@@ -815,72 +798,66 @@ html[data-a11y-readable] .gd-highlight { font-weight: 700; }
 }
 @media (max-width: 340px) { .gd-logo__word { font-size: 17px; } .gd-logo__word small { font-size: 8px; letter-spacing: 0.08em; } }
 
-/* =====================  Dark mode  =====================
-   Same layout and brand as light mode, on the design system's deep aubergine.
-   One page colour, one card colour, purple only as a quiet edge, gold for actions.
-   Nothing here changes light mode. */
-[data-theme="dark"] {
-  color-scheme: dark;
-  /* Dim, not black: a soft plum-grey so the brand stays but nothing is heavy */
-  --bg-page: #2b2631; --bg-subtle: #312b38; --bg-cream: #312b38; --bg-lavender: #332c3b;
-  --bg-brand: #3d3447; --bg-brand-deep: #241f29; --bg-twilight: #241f29;
-  --surface-card: #3a3342; --surface-raised: #423a4b; --surface-sunken: #25212a;
-  --surface-gold-soft: #4a402f;
-  --text-heading: #fbf6ec; --text-body: #efe9f2; --text-muted: #cfc6d6; --text-on-brand-muted: #ddd3e5;
-  --text-link: var(--gold-200);
-  --border-subtle: #4a4253; --border-default: #5b5266; --border-control: #a99fb4;
-  --action-ghost-hover: #423a4b;
-  --overlay-hero: rgba(36, 31, 41, 0.78);
-  --l-dk-page: var(--bg-page);
-  --l-dk-band: var(--bg-subtle);
-  --l-dk-card: var(--surface-card);
-  --l-dk-edge: var(--border-subtle);
+/* Device in dark mode: only the header turns to the brand's dark purple (the design system's
+   own dark tokens, scoped to the header); the rest of the page stays light. */
+@media (prefers-color-scheme: dark) {
+  html[data-theme="light"]:not([data-a11y-contrast]) .gd-header {
+  --bg-page: #140b1d;
+  --bg-subtle: #1a1025;
+  --bg-cream: #1e1428;
+  --bg-lavender: #21132f;
+  --bg-brand: #2d1342;
+  --bg-brand-deep: #0d0614;
+  --bg-twilight: #0a0410;
+  --surface-card: #22152e;
+  --surface-raised: #2b1b39;
+  --surface-sunken: #100817;
+  --surface-gold: var(--gold-200);
+  --surface-gold-soft: #2e2216;
+  --text-heading: #f7eedc;
+  --text-body: #e9e1ee;
+  --text-muted: #b9aec2;
+  --text-link: var(--purple-300);
+  --text-link-hover: var(--gold-300);
+  --text-accent: var(--gold-300);
+  --text-on-brand: var(--neutral-0);
+  --text-on-brand-muted: #d3c5df;
+  --text-on-brand-accent: var(--gold-200);
+  --text-on-gold: var(--purple-900);
+  --text-disabled: #6e6378;
+  --action-primary: var(--gold-200);
+  --action-primary-hover: var(--gold-300);
+  --action-primary-active: var(--gold-400);
+  --action-primary-fg: var(--purple-900);
+  --action-accent: var(--gold-200);
+  --action-accent-hover: var(--gold-300);
+  --action-accent-fg: var(--purple-900);
+  --action-secondary-border: var(--purple-300);
+  --action-secondary-fg: #ede3f5;
+  --action-ghost-hover: #2b1b39;
+  --border-subtle: #35263f;
+  --border-default: #4a3a58;
+  --border-control: #9c8fa8;
+  --border-strong: var(--purple-300);
+  --focus-ring: var(--gold-300);
+  --focus-ring-inverse: var(--gold-300);
+  --success-fg: #7fd4a6;
+  --success-bg: #12291d;
+  --success-border: #3e9a6a;
+  --warning-fg: #f2c46b;
+  --warning-bg: #2e2210;
+  --warning-border: #b8860b;
+  --error-fg: #ff9c94;
+  --error-bg: #34141a;
+  --error-border: #e0605a;
+  --info-fg: #8dbbf2;
+  --info-bg: #11213a;
+  --info-border: #4f86c6;
+  --orbit-line: rgba(233, 205, 140, 0.4);
+  --orbit-line-light: rgba(195, 166, 218, 0.22);
+  --overlay-scrim: rgba(0, 0, 0, 0.7);
+  --overlay-hero: rgba(13, 6, 20, 0.78);
+    color-scheme: dark;
+    color: var(--text-body);
+  }
 }
-[data-theme="dark"] body,
-[data-theme="dark"] .gd-section,
-[data-theme="dark"] :is(.l-hero, .l-page-hero) { background: var(--l-dk-page); }
-[data-theme="dark"] :is(.gd-section--cream, .gd-section--subtle, .gd-section--lavender) { background: var(--l-dk-band); }
-
-/* Header and footer: the darkest brand shade, so the page sits between them */
-[data-theme="dark"] .gd-header { background: var(--surface-raised); border-bottom: 1px solid var(--l-dk-edge); }
-[data-theme="dark"] .gd-footer { background: var(--bg-brand-deep); border-top: 1px solid var(--l-dk-edge); }
-
-/* Every card is the same: one surface, one thin edge, no glow */
-[data-theme="dark"] :is(.l-who__grid a, .l-paths a, .l-contact-info > div, .gd-form-panel, .gd-faq details, .l-finder__result, .gd-path, .gd-card, .l-faq-topics a, .gd-bento-tile:not(.gd-bento-tile--photo)) {
-  background: var(--l-dk-card); border: 1px solid var(--l-dk-edge); box-shadow: none;
-}
-[data-theme="dark"] :is(.l-who__grid a, .l-paths a, .l-faq-topics a, .gd-bento-tile:not(.gd-bento-tile--photo)):hover { border-color: var(--gold-300); }
-[data-theme="dark"] .gd-faq details[open] { border-color: var(--border-default); }
-[data-theme="dark"] .l-finder__chip { background: var(--l-dk-card); border-color: var(--border-default); }
-[data-theme="dark"] .l-finder__chip[aria-pressed="true"] { background: var(--surface-gold-soft); border-color: var(--gold-300); }
-[data-theme="dark"] .l-hero__media .gd-arch { box-shadow: 0 0 0 1px var(--l-dk-edge); }
-
-/* Gold: kept for buttons and small accents; big gold blocks become soft gold */
-[data-theme="dark"] .gd-bento-tile--gold { background: var(--surface-gold-soft); border-color: color-mix(in srgb, var(--gold-300) 35%, transparent); }
-[data-theme="dark"] .gd-bento-tile--gold h3 { color: var(--text-heading); }
-[data-theme="dark"] .gd-bento-tile--gold p { color: var(--text-body); }
-[data-theme="dark"] .gd-bento-tile--gold :is(.gd-bento-tile__arrow, .gd-bento-tile__icon) { color: var(--gold-200); }
-[data-theme="dark"] .gd-bento-tile--gold .gd-bento-tile__icon { background: color-mix(in srgb, var(--gold-300) 18%, transparent); }
-
-/* How it works: one calm background, the sun dimmed */
-[data-theme="dark"] .l-journey,
-[data-theme="dark"] .l-journey[data-step] { background: var(--l-dk-band); }
-[data-theme="dark"] .l-journey__steps li { opacity: 1; }
-[data-theme="dark"] .l-journey__steps li p { color: var(--text-body); }
-[data-theme="dark"] .l-journey__steps li[data-active="false"] h3 { color: var(--text-muted); }
-[data-theme="dark"] .l-journey__arch { filter: saturate(.75) brightness(.8); }
-
-/* Closing banner: a card, not a purple slab */
-[data-theme="dark"] .gd-cta { background: var(--surface-raised); border: 1px solid var(--l-dk-edge); }
-
-/* Form fields */
-[data-theme="dark"] :is(.gd-input, .gd-select, .gd-textarea) { background: var(--surface-sunken); border-color: var(--border-control); color: var(--text-heading); }
-[data-theme="dark"] .gd-tile { background: var(--surface-sunken); border-color: var(--border-default); }
-[data-theme="dark"] .gd-tile:has(input:checked) { background: var(--surface-gold-soft); border-color: var(--gold-300); box-shadow: inset 0 0 0 1px var(--gold-300); }
-
-/* Dark mode: fewer decorations, so the page feels calm */
-[data-theme="dark"] :is(.l-page-hero, .gd-cta) :is(.gd-orbit, .gd-sun) { display: none; }
-[data-theme="dark"] .gd-faq__chev { background: var(--surface-raised); color: var(--gold-200); }
-[data-theme="dark"] .gd-twilight { background: var(--bg-brand); }
-[data-theme="dark"] .gd-header__utility { background: var(--bg-brand); color: var(--text-body); }
-[data-theme="dark"] .gd-btn--secondary { border: 2px solid var(--border-control); }

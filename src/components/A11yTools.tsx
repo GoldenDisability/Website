@@ -8,9 +8,9 @@ import { Barcode, Contrast, Eye, Lightbulb, Link2, RotateCcw, Type, ZoomIn, Zoom
  * Accessibility Tools, laid out like the original site's toolbar: a square tab on the
  * left edge opens a list of nine tools in the same order and with the same names.
  * Settings persist in localStorage ("gd-a11y") and are applied before first paint by
- * `a11yScript` (in <head>), which also defines window.__gdApplyA11y so the panel, the
- * theme button and the head script share one implementation. Light/dark theme is kept
- * separately ("gd-theme") and set by the sun button in the header (ThemeToggle).
+ * `a11yScript` (in <head>), which also defines window.__gdApplyA11y so the panel and
+ * the head script share one implementation. The site is light only; the high-contrast
+ * theme is used when chosen here or when the device asks for more contrast.
  *
  * Any element with [data-a11y-open] opens the panel (header link, drawer, footer).
  */
@@ -28,7 +28,7 @@ const TEXT_MAX = 3;
 const TEXT_LABEL: Record<number, string> = { [-1]: "90%", 0: "100%", 1: "112%", 2: "125%", 3: "140%" };
 export const A11Y_EVENT = "gd-a11y-change";
 
-export const a11yScript = `(function(){var d=document.documentElement;function th(c){if(c==="high")return"high-contrast";var t=null;try{t=localStorage.getItem("gd-theme")}catch(e){}if(t==="dark"||t==="light")return t;return matchMedia("(prefers-contrast: more)").matches?"high-contrast":"light"}function f(n,v){v?d.setAttribute(n,v===true?"":String(v)):d.removeAttribute(n)}window.__gdApplyA11y=function(s){s=s||{};d.setAttribute("data-theme",th(s.contrast));f("data-a11y-gray",!!s.gray);f("data-a11y-underline",!!s.underline);f("data-a11y-readable",!!s.readable);f("data-a11y-contrast",s.contrast==="negative"||s.contrast==="light"?s.contrast:"");f("data-a11y-text",s.text?s.text:"")};var s={};try{s=JSON.parse(localStorage.getItem("${KEY}")||"{}")||{};localStorage.removeItem("gd-motion")}catch(e){}window.__gdApplyA11y(s)})()`;
+export const a11yScript = `(function(){var d=document.documentElement;function th(c){if(c==="high")return"high-contrast";try{localStorage.removeItem("gd-theme")}catch(e){}return matchMedia("(prefers-contrast: more)").matches?"high-contrast":"light"}function f(n,v){v?d.setAttribute(n,v===true?"":String(v)):d.removeAttribute(n)}window.__gdApplyA11y=function(s){s=s||{};d.setAttribute("data-theme",th(s.contrast));f("data-a11y-gray",!!s.gray);f("data-a11y-underline",!!s.underline);f("data-a11y-readable",!!s.readable);f("data-a11y-contrast",s.contrast==="negative"||s.contrast==="light"?s.contrast:"");f("data-a11y-text",s.text?s.text:"")};var s={};try{s=JSON.parse(localStorage.getItem("${KEY}")||"{}")||{};localStorage.removeItem("gd-motion")}catch(e){}window.__gdApplyA11y(s)})()`;
 
 export function readA11y(): A11yState {
   try {

@@ -34,11 +34,10 @@ export default function AccessibilityPage() {
               <li>Use every page and form with a keyboard alone. Press Tab, and the first link lets you skip to the content.</li>
               <li>Use a screen reader. Pages have clear headings, labelled forms and descriptions for images.</li>
               <li>
-                Change the colours. At the bottom of every page you can choose a light, dark or high-contrast theme.
+                Change the colours. Open Accessibility tools for high contrast, negative contrast (a dark screen), a light background or grayscale.
               </li>
               <li>
-                Turn off animations. Use the motion switch at the bottom of every page. We also follow your device’s
-                “reduce motion” setting.
+                Fewer animations. We follow your device’s “reduce motion” setting and keep movement to a minimum.
               </li>
               <li>Zoom in. Text reflows so you don’t have to scroll sideways.</li>
               <li>Read it easily. We write in plain English and keep sentences short.</li>
