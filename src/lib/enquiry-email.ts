@@ -3,7 +3,7 @@
  * Delivered by Resend (https://resend.com) over plain HTTPS, so there are no extra packages.
  *
  * Environment variables (set in Vercel → Settings → Environment Variables):
- *   RESEND_API_KEY   required to send email
+ *   RESEND_API_KEY   required to send email (a Vercel variable named "Resend" also works)
  *   ENQUIRY_TO       inbox that receives enquiries (default info@goldendisability.com.au)
  *   ENQUIRY_FROM     verified sender, e.g. "Golden Disability Website <website@goldendisability.com.au>"
  */
@@ -140,7 +140,7 @@ export function renderHtml(e: Enquiry): string {
 
 /** Sends the enquiry email. Returns false (never throws) when it could not be delivered. */
 export async function sendEnquiryEmail(e: Enquiry): Promise<{ ok: boolean; configured: boolean }> {
-  const key = process.env.RESEND_API_KEY;
+  const key = process.env.RESEND_API_KEY ?? process.env.Resend;
   if (!key) return { ok: false, configured: false };
   const to = process.env.ENQUIRY_TO || "info@goldendisability.com.au";
   const from = process.env.ENQUIRY_FROM || "Golden Disability Website <website@goldendisability.com.au>";
