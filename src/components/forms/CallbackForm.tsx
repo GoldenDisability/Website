@@ -20,7 +20,7 @@ const times = ["Morning (9am to 12pm)", "Afternoon (12pm to 5pm)", "Evening (5pm
 
 /** Schedule a callback: pick a day and a time window inside phone hours (9am to 9pm, every day). */
 export function CallbackForm() {
-  const [v, setV] = useState({ name: "", phone: "", day: "", date: "", time: "", audience: "", message: "", website: "" });
+  const [v, setV] = useState({ name: "", phone: "", day: "", date: "", time: [] as string[], audience: "", message: "", website: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const summary = useRef<HTMLDivElement>(null);
@@ -35,7 +35,7 @@ export function CallbackForm() {
     if (!v.phone.trim()) e["cb-phone"] = "Add the number we should call";
     else if (!isPhone(v.phone)) e["cb-phone"] = "Check this, for example 0412 345 678";
     if (!v.day) e["cb-day"] = "Choose a day";
-    if (v.day !== "As soon as possible" && !v.time) e["cb-time"] = "Choose a time";
+    if (v.day !== "As soon as possible" && v.time.length === 0) e["cb-time"] = "Choose at least one time";
     return e;
   };
 
@@ -54,7 +54,7 @@ export function CallbackForm() {
       phone: v.phone,
       audience: v.audience,
       callbackDay: v.day === "Another day" && v.date ? v.date : v.day,
-      callbackTime: v.time,
+      callbackTime: v.time.join(" or "),
       message: v.message,
       website: v.website,
     });
@@ -63,7 +63,7 @@ export function CallbackForm() {
   };
 
   if (state === "sent") {
-    const when = v.day === "As soon as possible" ? "as soon as we can" : `${v.day === "Another day" && v.date ? v.date : v.day.toLowerCase()}, ${v.time.split(" (")[0].toLowerCase()}`;
+    const when = v.day === "As soon as possible" ? "as soon as we can" : `${v.day === "Another day" && v.date ? v.date : v.day.toLowerCase()}, ${v.time.map((x) => x.split(" (")[0].toLowerCase()).join(" or ")}`;
     return (
       <div className="gd-form-panel" ref={done} tabIndex={-1}>
         <SentMessage title={`Thanks, ${v.name.split(" ")[0]}. We'll call you ${when}.`}>
@@ -73,7 +73,8 @@ export function CallbackForm() {
     );
   }
 
-  const radios = (name: string, list: string[], value: string, key: "day" | "time") => (
+  const toggleTime = (d: string) => setV((s) => ({ ...s, time: s.time.includes(d) ? s.time.filter((x) => x !== d) : [...s.time, d] }));
+  const radios = (name: string, list: string[], value: string, key: "day") => (
     <div className="gd-tiles">
       {list.map((d) => (
         <label key={d} className="gd-tile">
@@ -118,8 +119,15 @@ export function CallbackForm() {
       {v.day && v.day !== "As soon as possible" && (
         <div className={`gd-field${errors["cb-time"] ? " gd-field--error" : ""}`} style={{ marginTop: 24 }}>
           <fieldset className="gd-fieldset" id="cb-time" tabIndex={-1} aria-describedby={errors["cb-time"] ? "cb-time-error" : undefined}>
-            <legend>What time suits you?</legend>
-            {radios("cb-time", times, v.time, "time")}
+            <legend>What time suits you? <span className="gd-muted">(pick any that work)</span></legend>
+            <div className="gd-tiles">
+              {times.map((d) => (
+                <label key={d} className="gd-tile">
+                  <input type="checkbox" name="cb-time" value={d} checked={v.time.includes(d)} onChange={() => toggleTime(d)} />
+                  {d}
+                </label>
+              ))}
+            </div>
           </fieldset>
           {errors["cb-time"] && <p className="gd-msg gd-msg--error" id="cb-time-error"><Icon name="circle-alert" /> {errors["cb-time"]}</p>}
         </div>

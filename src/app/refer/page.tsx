@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { Island } from "@/components/Island";
 import { ReferralForm } from "@/components/forms/ReferralForm";
 import { PageHero } from "@/components/sections/PageHero";
 import { Pathways } from "@/components/sections/Pathways";
 import { site } from "@/content/site";
-import { services, servicePath } from "@/content/services";
 
 export const metadata: Metadata = {
   title: "Make a referral",
@@ -54,14 +52,6 @@ export default function ReferPage() {
                     <strong>{f.title}</strong>
                     <span>{f.text}</span>
                   </span>
-                </li>
-              ))}
-            </ul>
-            <h3 style={{ marginTop: 32 }}>Supports we provide</h3>
-            <ul className="l-refer-services">
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <Link href={servicePath(s.slug)}>{s.name}</Link>
                 </li>
               ))}
             </ul>

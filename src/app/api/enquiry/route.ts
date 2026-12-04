@@ -42,7 +42,7 @@ export async function POST(request: Request) {
     services: Array.isArray(body.services) ? body.services.map((s) => clean(s, 80)).filter(Boolean).slice(0, 10) : [],
     planManagement: clean(body.planManagement, 40),
     callbackDay: clean(body.callbackDay, 60),
-    callbackTime: clean(body.callbackTime, 20),
+    callbackTime: clean(body.callbackTime, 120),
     page: clean(body.page, 200),
     receivedAt: new Date().toISOString(),
   };

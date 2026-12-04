@@ -47,7 +47,7 @@ export default function ContactPage() {
                       <span className="l-reach__icon"><Icon name={w.icon} /></span>
                       <span>
                         <span className="l-reach__label">{w.label}</span>
-                        <strong>{w.value}</strong>
+                        <strong>{w.value.includes("@") ? <>{w.value.split("@")[0]}@<wbr />{w.value.split("@")[1]}</> : w.value}</strong>
                         <span className="l-reach__note">{w.note}</span>
                       </span>
                       <Icon name="arrow-right" />

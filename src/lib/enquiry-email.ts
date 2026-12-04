@@ -90,7 +90,7 @@ export function subjectFor(e: Enquiry): string {
     e.kind === "referral" ? [e.organisation, e.suburb].filter(Boolean).join(", ")
     : e.kind === "enquiry" ? e.services[0] ?? ""
     : e.kind === "volunteer" ? e.role
-    : e.kind === "callback" ? [e.callbackDay, e.callbackTime.split(" (")[0]].filter(Boolean).join(" ")
+    : e.kind === "callback" ? [e.callbackDay, e.callbackTime.replace(/\s*\([^)]*\)/g, "")].filter(Boolean).join(" ")
     : "";
   return `${urgent}${k.subject}: ${e.name}${detail ? ` (${detail})` : ""}`.replace(/\s+/g, " ").trim();
 }

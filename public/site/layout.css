@@ -873,3 +873,15 @@ html[data-a11y-readable] .gd-highlight { font-weight: 700; }
     color: var(--text-body);
   }
 }
+
+/* Phones: the services orbit is a decoration; it sat on top of the headline, so it is hidden here */
+@media (max-width: 899px) { .l-services-hero__media { display: none; } }
+/* Long email address in the contact cards: always fits inside the card */
+.l-reach a > span:not(.l-reach__icon) { min-width: 0; }
+.l-reach--small strong { overflow-wrap: anywhere; font-size: 14.5px; }
+@media (min-width: 430px) { .l-reach--small strong { font-size: clamp(17px, .6vw + 13px, 22px); } }
+
+/* Date field: never wider than its box (iOS draws it wider than the column), text on the left */
+.gd-input[type="date"] { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; -webkit-appearance: none; appearance: none; text-align: left; }
+.gd-input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+.gd-form-grid .l-span-all { grid-column: 1 / -1; }

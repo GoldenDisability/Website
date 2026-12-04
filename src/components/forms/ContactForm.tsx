@@ -15,14 +15,14 @@ const labels: Record<string, string> = {
 };
 
 /** When suits you to talk: inside opening hours (9am to 9pm, every day). */
-const times = ["Any time", "Morning (9am to 12pm)", "Afternoon (12pm to 5pm)", "Evening (5pm to 9pm)"];
+const times = ["Morning (9am to 12pm)", "Afternoon (12pm to 5pm)", "Evening (5pm to 9pm)"];
 
 /**
  * ContactForm: four short fields. One box takes a phone number or an email.
  * Preselects "who" from ?for= (coordinator and pathway links).
  */
 export function ContactForm() {
-  const [v, setV] = useState({ name: "", reach: "", audience: "", time: times[0], message: "", website: "" });
+  const [v, setV] = useState({ name: "", reach: "", audience: "", time: [] as string[], message: "", website: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const summary = useRef<HTMLDivElement>(null);
@@ -77,7 +77,7 @@ export function ContactForm() {
       phone: reachIsEmail ? "" : v.reach,
       email: reachIsEmail ? v.reach : "",
       audience: v.audience,
-      callbackTime: reachIsEmail ? "" : v.time,
+      callbackTime: reachIsEmail ? "" : v.time.length ? v.time.join(" or ") : "Any time",
       message: v.message,
       website: v.website,
     });
@@ -131,15 +131,24 @@ export function ContactForm() {
           )}
         </Field>
         {!reachIsEmail && (
-          <Field id="cf-time" label="Best time to call" optional>
-            {(a) => (
-              <select className="gd-select" value={v.time} onChange={set("time")} {...a}>
-                {times.map((t) => (
-                  <option key={t}>{t}</option>
+          <div className="gd-field l-span-all">
+            <fieldset className="gd-fieldset" id="cf-time">
+              <legend>Best time to call <span className="gd-muted">(optional, pick any that work)</span></legend>
+              <div className="gd-tiles">
+                {times.map((d) => (
+                  <label key={d} className="gd-tile">
+                    <input
+                      type="checkbox"
+                      value={d}
+                      checked={v.time.includes(d)}
+                      onChange={() => setV((s) => ({ ...s, time: s.time.includes(d) ? s.time.filter((x) => x !== d) : [...s.time, d] }))}
+                    />
+                    {d}
+                  </label>
                 ))}
-              </select>
-            )}
-          </Field>
+              </div>
+            </fieldset>
+          </div>
         )}
         <Field id="cf-message" label="Anything you'd like us to know?" optional hint="A few words is plenty.">
           {(a) => <textarea className="gd-textarea" rows={3} value={v.message} onChange={set("message")} {...a} />}
