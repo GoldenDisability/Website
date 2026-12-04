@@ -876,3 +876,25 @@ html[data-a11y-readable] .gd-highlight { font-weight: 700; }
 
 /* Header: a touch of depth under the bar */
 [data-theme="dark"] .gd-header { background: color-mix(in srgb, var(--purple-900) 88%, var(--bg-page)); border-bottom: 1px solid var(--l-dk-edge); }
+
+/* Dark mode palette: warm charcoal with gold, not purple.
+   The brand purples are remapped to warm greys inside the dark theme only. */
+[data-theme="dark"] {
+  --purple-50: #f4f0ea; --purple-100: #e6e0d6; --purple-200: #cfc7ba; --purple-300: #b3a999;
+  --purple-400: #8f8575; --purple-500: #6f665a; --purple-600: #564e45; --purple-700: #433d36;
+  --purple-800: #34302b; --purple-900: #26231f; --purple-950: #1a1816;
+  --bg-page: #161412; --bg-subtle: #1b1917; --bg-cream: #1f1c19; --bg-lavender: #1f1c19;
+  --bg-brand: #2a2622; --bg-brand-deep: #100f0d; --bg-twilight: #0e0d0b;
+  --surface-card: #221f1c; --surface-raised: #2a2622; --surface-sunken: #121110;
+  --surface-gold-soft: #2c2519;
+  --text-heading: #f6efe2; --text-body: #e8e2d8; --text-muted: #b5ad9f;
+  --text-link: var(--gold-300); --text-on-brand-muted: #d6cec0; --text-disabled: #6f685d;
+  --action-secondary-fg: #f1eadc; --action-ghost-hover: #2a2622;
+  --border-subtle: #34302b; --border-default: #4a443c; --border-control: #9a9183;
+  --overlay-hero: rgba(16, 15, 13, 0.78);
+  --l-dk-page: #161412; --l-dk-band: #1c1a17; --l-dk-card: #231f1c;
+  --l-dk-edge: rgb(255 244 222 / .14);
+}
+[data-theme="dark"] { --action-secondary-border: #b3a999; }
+[data-theme="dark"] .gd-btn--secondary { border: 2px solid #b3a999; }
+[data-theme="dark"] .gd-faq__chev { background: #2f2a25; color: var(--gold-200); }
