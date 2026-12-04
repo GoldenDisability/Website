@@ -13,11 +13,11 @@ const layout: Tile[] = [
   { slug: "household-tasks-and-gardening", variant: "plain" },
   { slug: "community-participation", variant: "brand" },
   { slug: "innovative-community-participation", variant: "plain" },
-  // Wide tile stays a colour block: a portrait photo stretched to 21:9 crops badly.
-  { slug: "group-centre-activities", variant: "wide-gold" },
   { slug: "daily-living-and-life-skills", variant: "plain" },
   { slug: "life-transition-support", variant: "brand" },
   { slug: "travel-and-transport", variant: "plain" },
+  // Wide tile stays a colour block: a portrait photo stretched to 21:9 crops badly.
+  { slug: "group-centre-activities", variant: "wide-gold" },
 ];
 
 const cls: Record<Tile["variant"], string> = {
