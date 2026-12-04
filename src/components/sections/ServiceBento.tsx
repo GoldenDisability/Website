@@ -14,8 +14,8 @@ const layout: Tile[] = [
   { slug: "community-participation", variant: "brand" },
   { slug: "innovative-community-participation", variant: "plain" },
   { slug: "daily-living-and-life-skills", variant: "plain" },
-  { slug: "life-transition-support", variant: "brand" },
-  { slug: "travel-and-transport", variant: "plain" },
+  { slug: "life-transition-support", variant: "plain" },
+  { slug: "travel-and-transport", variant: "brand" },
   // Wide tile stays a colour block: a portrait photo stretched to 21:9 crops badly.
   { slug: "group-centre-activities", variant: "wide-gold" },
 ];
