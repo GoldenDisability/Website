@@ -20,6 +20,7 @@ const requirements = [
   { id: "orientation", label: "NDIS Worker Orientation Module", hint: "Free online course, about 90 minutes." },
   { id: "firstaid", label: "First Aid and CPR certificate", hint: "Current." },
   { id: "cert", label: "Certificate III or IV in Individual Support or Disability", hint: "Or similar. Not essential if you have experience." },
+  { id: "identity", label: "Proof of identity", hint: "For example passport, licence and Medicare card. Needed for your screening check." },
   { id: "licence", label: "Driver's licence", hint: "A current Australian licence." },
   { id: "car", label: "Car you can use for work", hint: "Comprehensive insurance, to drive participants." },
   { id: "referees", label: "Two referees", hint: "Work or character references we can contact." },
@@ -177,7 +178,7 @@ export function WorkForm() {
       <div style={{ marginTop: 24 }}>
         <h3 className="gd-label" style={{ marginBottom: 4 }}>Checks and requirements</h3>
         <p className="gd-hint" style={{ marginTop: 0 }}>
-          You don&apos;t need everything to apply. If you don&apos;t have one yet, choose &ldquo;open to getting it&rdquo; and we&apos;ll help you.
+          You don&apos;t need any of these to apply. Every one is optional to have right now, and we&apos;ll support you to get anything you&apos;re missing. Just let us know where you&apos;re up to.
         </p>
         <div className="l-reqs">
           {requirements.map((r) => (

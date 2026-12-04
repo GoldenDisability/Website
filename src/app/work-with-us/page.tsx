@@ -77,10 +77,15 @@ export default function WorkWithUsPage() {
               </li>
               <li>
                 <Icon name="check" />
-                <span>The right to work in Australia, two referees, and a driver&apos;s licence. A car is a bonus.</span>
+                <span>
+                  Proof of identity, the right to work in Australia, two referees and a driver&apos;s licence. A car is a bonus.
+                </span>
               </li>
             </ul>
-            <p className="gd-muted">Don&apos;t have everything yet? Apply anyway. We&apos;ll help you get what you need.</p>
+            <p className="gd-muted">
+              <strong>You don&apos;t need any of these to apply.</strong> Every item is optional to have right now, and
+              we&apos;ll support you to get the ones you&apos;re missing, from the screening check to your first aid certificate.
+            </p>
             <p className="l-note" style={{ marginTop: 24 }}>
               Prefer to email? Send your details to <a href={`mailto:${site.email}?subject=Careers`}>{site.email}</a> with
               “Careers” in the subject line.
