@@ -63,7 +63,7 @@ export async function POST(request: Request) {
     suburb: clean(form.get("suburb"), 100),
     urgency: "",
     consent: true,
-    role: clean(form.get("role"), 60),
+    role: clean(form.get("role"), 160),
     availability: list("availability"),
     availabilityDates: "",
     message: clean(form.get("about"), 2000),
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
     page: "/work-with-us",
     receivedAt: new Date().toISOString(),
     extra: [
-      ["Role", clean(form.get("role"), 60)],
+      ["Role", clean(form.get("role"), 160)],
       ["Experience", clean(form.get("experience"), 80)],
       ...requirementRows,
       ["Languages besides English", clean(form.get("languages"), 100)],

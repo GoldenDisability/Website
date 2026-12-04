@@ -54,37 +54,31 @@ export default function WorkWithUsPage() {
                 </li>
               ))}
             </ul>
-            <h3 style={{ fontSize: 22, marginTop: 32 }}>What you&apos;ll need</h3>
+            <h3 style={{ fontSize: 22, marginTop: 32 }}>What every NDIS worker needs</h3>
             <ul className="l-checklist">
               <li>
                 <Icon name="check" />
                 <span>
                   An <a href="https://www.vic.gov.au/ndis-worker-screening-check" rel="noopener noreferrer" target="_blank">NDIS Worker Screening Check<span className="gd-sr-only"> (opens in a new tab)</span></a>.
-                  Everyone working with NDIS participants in Victoria needs a clearance before they start. We&apos;ll guide you.
+                  Everyone working with NDIS participants in Victoria needs a clearance before they start.
                 </span>
-              </li>
-              <li>
-                <Icon name="check" />
-                <span>A Working With Children Check if you&apos;ll support children, plus a recent National Police Check.</span>
               </li>
               <li>
                 <Icon name="check" />
                 <span>
                   The free{" "}
                   <a href="https://www.ndiscommission.gov.au/workers/ndis-worker-orientation-module" rel="noopener noreferrer" target="_blank">NDIS Worker Orientation Module<span className="gd-sr-only"> (opens in a new tab)</span></a>{" "}
-                  (about 90 minutes), and a current First Aid and CPR certificate.
+                  (about 90 minutes).
                 </span>
               </li>
               <li>
                 <Icon name="check" />
-                <span>
-                  Proof of identity, the right to work in Australia, two referees and a driver&apos;s licence. A car is a bonus.
-                </span>
+                <span>The right to work in Australia.</span>
               </li>
             </ul>
             <p className="gd-muted">
-              <strong>You don&apos;t need any of these to apply.</strong> Every item is optional to have right now, and
-              we&apos;ll support you to get the ones you&apos;re missing, from the screening check to your first aid certificate.
+              <strong>You don&apos;t need these to apply.</strong> We&apos;ll support you to get them, from the screening
+              check to the orientation module.
             </p>
             <p className="l-note" style={{ marginTop: 24 }}>
               Prefer to email? Send your details to <a href={`mailto:${site.email}?subject=Careers`}>{site.email}</a> with

@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     suburb: clean(body.suburb, 100),
     urgency: clean(body.urgency, 40),
     consent: body.consent === true,
-    role: clean(body.role, 60),
+    role: clean(body.role, 160),
     availability: Array.isArray(body.availability) ? body.availability.map((s) => clean(s, 30)).filter(Boolean).slice(0, 5) : [],
     availabilityDates: clean(body.availabilityDates, 200),
     message: clean(body.message, MAX),

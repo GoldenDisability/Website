@@ -12,18 +12,10 @@ const roles = [
 ];
 const experience = ["New to the sector", "Under 2 years", "2 to 5 years", "5+ years"];
 const ANSWERS = ["Yes, I have it", "Not yet, but I'm open to getting it", "No"];
-/** What a support worker needs. Each one: have it, open to getting it, or no. */
+/** The two things every NDIS support worker must have. Each one: have it, open to getting it, or no. */
 const requirements = [
-  { id: "wsc", label: "NDIS Worker Screening Check", hint: "Needed before you start. We'll guide you through applying." },
-  { id: "wwcc", label: "Working With Children Check", hint: "Needed if you support children or young people." },
-  { id: "police", label: "National Police Check", hint: "Recent, within the last 12 months." },
-  { id: "orientation", label: "NDIS Worker Orientation Module", hint: "Free online course, about 90 minutes." },
-  { id: "firstaid", label: "First Aid and CPR certificate", hint: "Current." },
-  { id: "cert", label: "Certificate III or IV in Individual Support or Disability", hint: "Or similar. Not essential if you have experience." },
-  { id: "identity", label: "Proof of identity", hint: "For example passport, licence and Medicare card. Needed for your screening check." },
-  { id: "licence", label: "Driver's licence", hint: "A current Australian licence." },
-  { id: "car", label: "Car you can use for work", hint: "Comprehensive insurance, to drive participants." },
-  { id: "referees", label: "Two referees", hint: "Work or character references we can contact." },
+  { id: "wsc", label: "NDIS Worker Screening Check", hint: "Required before you start with us. We'll guide you through applying." },
+  { id: "orientation", label: "NDIS Worker Orientation Module", hint: "Required for all NDIS workers. Free online course, about 90 minutes." },
 ];
 const labels: Record<string, string> = {
   "wf-name": "Your name",
@@ -41,7 +33,7 @@ const MAX_CV = 4 * 1024 * 1024;
 
 /** Apply for paid work: details, optional CV, sent to the office inbox with the CV attached. */
 export function WorkForm() {
-  const [v, setV] = useState({ name: "", phone: "", email: "", suburb: "", role: "", experience: "", rights: "", languages: "", about: "", website: "" });
+  const [v, setV] = useState({ name: "", phone: "", email: "", suburb: "", role: "", experience: "", rights: "", languages: "", roleOther: "", about: "", website: "" });
   const [avail, setAvail] = useState<string[]>([]);
   const [req, setReq] = useState<Record<string, string>>({});
   const [cv, setCv] = useState<File | null>(null);
@@ -94,7 +86,7 @@ export function WorkForm() {
         f.set("phone", v.phone);
         f.set("email", v.email);
         f.set("suburb", v.suburb);
-        f.set("role", v.role);
+        f.set("role", v.role === "Something else" && v.roleOther.trim() ? `Something else: ${v.roleOther.trim()}` : v.role);
         f.set("experience", v.experience);
         f.set("workRights", v.rights);
         f.set("about", v.about);
@@ -159,6 +151,13 @@ export function WorkForm() {
           </div>
         </fieldset>
         {errors["wf-role"] && <p className="gd-msg gd-msg--error" id="wf-role-error"><Icon name="circle-alert" /> {errors["wf-role"]}</p>}
+        {v.role === "Something else" && (
+          <div style={{ marginTop: 16 }}>
+            <Field id="wf-role-other" label="What kind of work?" hint="For example admin, coordination, cleaning or cooking.">
+              {(a) => <input className="gd-input" value={v.roleOther} onChange={set("roleOther")} {...a} />}
+            </Field>
+          </div>
+        )}
       </div>
 
       <div className="gd-field" style={{ marginTop: 24 }}>
@@ -178,7 +177,7 @@ export function WorkForm() {
       <div style={{ marginTop: 24 }}>
         <h3 className="gd-label" style={{ marginBottom: 4 }}>Checks and requirements</h3>
         <p className="gd-hint" style={{ marginTop: 0 }}>
-          You don&apos;t need any of these to apply. Every one is optional to have right now, and we&apos;ll support you to get anything you&apos;re missing. Just let us know where you&apos;re up to.
+          You don&apos;t need either of these to apply. Both are optional to have right now, and we&apos;ll support you to get them. Just let us know where you&apos;re up to.
         </p>
         <div className="l-reqs">
           {requirements.map((r) => (

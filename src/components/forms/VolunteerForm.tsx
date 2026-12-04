@@ -26,7 +26,7 @@ const times = ["Weekdays", "Weekends", "Evenings"];
 
 /** Become a volunteer: the original site's form (role, why, availability, dates), made friendlier. */
 export function VolunteerForm() {
-  const [v, setV] = useState({ name: "", phone: "", email: "", role: "", why: "", dates: "", website: "" });
+  const [v, setV] = useState({ name: "", phone: "", email: "", role: "", roleOther: "", why: "", dates: "", website: "" });
   const [avail, setAvail] = useState<string[]>([]);
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
@@ -62,7 +62,7 @@ export function VolunteerForm() {
       name: v.name,
       phone: v.phone,
       email: v.email,
-      role: v.role,
+      role: v.role === "Something else" && v.roleOther.trim() ? `Something else: ${v.roleOther.trim()}` : v.role,
       availability: avail,
       availabilityDates: v.dates,
       message: v.why,
@@ -118,6 +118,13 @@ export function VolunteerForm() {
           </div>
         </fieldset>
         {errors["vf-role"] && <p className="gd-msg gd-msg--error" id="vf-role-error"><Icon name="circle-alert" /> {errors["vf-role"]}</p>}
+        {v.role === "Something else" && (
+          <div style={{ marginTop: 16 }}>
+            <Field id="vf-role-other" label="How would you like to help?" hint="Tell us what you have in mind.">
+              {(a) => <input className="gd-input" value={v.roleOther} onChange={set("roleOther")} {...a} />}
+            </Field>
+          </div>
+        )}
       </div>
 
       <div className={`gd-field${errors["vf-availability"] ? " gd-field--error" : ""}`} style={{ marginTop: 24 }}>
