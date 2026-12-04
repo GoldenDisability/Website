@@ -110,7 +110,7 @@ export default function ContactPage() {
 
       <Pathways skip="/contact#enquire" title="More ways to connect" tone="page" />
 
-      <FaqSection items={contactFaq} title="Before you get in touch" tone="subtle" />
+      <FaqSection items={contactFaq} title="Before you get in touch" tone="lavender" />
     </>
   );
 }
