@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Icon } from "./Icon";
 import { Island } from "./Island";
 import { Logo } from "./Logo";
+import { NdisBadge } from "./NdisBadge";
 import { SocialLinks } from "./SocialLinks";
 import { NewsletterForm } from "./forms/NewsletterForm";
 import { FactText, showPlaceholders } from "./Placeholder";
@@ -18,9 +19,7 @@ export function SiteFooter() {
           <div className="l-footer-brand">
             <Logo />
             <p>Person-centred NDIS support across Melbourne, built around the life you want to live.</p>
-            <span className="gd-badge">
-              <Icon name="shield-check" size="sm" /> Registered NDIS provider
-            </span>
+            <NdisBadge />
             {(!isPlaceholder(site.ndisRegistration) || showPlaceholders) && (
               <p style={{ fontSize: 15, marginTop: 12 }}>
                 NDIS registration no. <FactText value={site.ndisRegistration} />
