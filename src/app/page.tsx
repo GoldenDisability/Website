@@ -43,6 +43,24 @@ export default function Home() {
           slogan: site.promise,
           taxID: `ABN ${site.abn}`,
           logo: `${site.url}/brand/golden-icon-gold.webp`,
+          image: `${site.url}/opengraph-image.png`,
+          description: "Registered NDIS provider in Melbourne offering personal care, community participation, life skills and transport, with support available 24/7.",
+          knowsAbout: services.map((s) => s.name),
+          // Phones are answered 9am to 9pm every day; support itself can be arranged around the clock.
+          openingHoursSpecification: {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            opens: "09:00",
+            closes: "21:00",
+          },
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "customer service",
+            telephone: site.phone.e164,
+            email: site.email,
+            areaServed: "AU-VIC",
+            availableLanguage: "English",
+          },
           areaServed: { "@type": "City", name: "Melbourne" },
           address: { "@type": "PostalAddress", addressLocality: "Melbourne", addressRegion: "VIC", addressCountry: "AU" },
           hasOfferCatalog: {

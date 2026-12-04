@@ -9,6 +9,8 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  // Google Search Console verification code, set as GOOGLE_SITE_VERIFICATION in Vercel (optional).
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   title: {
     default: "NDIS provider in Melbourne | Golden Disability Services",
     template: "%s | Golden Disability Services",
