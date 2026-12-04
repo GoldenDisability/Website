@@ -911,3 +911,12 @@ html[data-a11y-readable] .gd-highlight { font-weight: 700; }
 @media (min-width: 1024px) { .l-totop { bottom: var(--space-6); right: var(--space-6); width: 56px; height: 56px; } }
 @media (prefers-reduced-motion: reduce) { .l-totop { transition: none; transform: none; } }
 html[data-a11y-contrast="light"] .l-totop { border: 2px solid #111111; }
+
+/* Form footer: the privacy note on its own tidy block, the send button underneath */
+.gd-form-foot { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); justify-content: stretch; align-items: start; }
+.l-privacy { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: start; margin: 0; font-size: 16px; line-height: 1.5; color: var(--text-muted); }
+.l-privacy .gd-icon { margin-top: 3px; color: var(--text-accent); }
+.l-privacy strong { color: var(--text-heading); font-weight: 600; }
+.gd-form-foot > .gd-btn { justify-self: start; }
+@media (max-width: 639px) { .gd-form-foot > .gd-btn { justify-self: stretch; } }
+.l-privacy strong { display: block; }

@@ -160,8 +160,12 @@ export function SendError() {
 
 export function Reassurance() {
   return (
-    <p className="gd-privacy">
-      <Icon name="lock" size="sm" /> Free, no obligation. We only use your details to reply to you. <Link href="/privacy">Privacy policy</Link>
+    <p className="gd-privacy l-privacy">
+      <Icon name="lock" size="sm" />
+      <span>
+        <strong>Free, no obligation.</strong> We only use your details to reply to you.{" "}
+        <Link href="/privacy">Privacy policy</Link>
+      </span>
     </p>
   );
 }
