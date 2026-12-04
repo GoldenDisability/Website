@@ -61,7 +61,6 @@ export function SiteFooter() {
               <li><a href={site.phone.href}>{site.phone.display}</a></li>
               <li><a href={site.mobile.href}>{site.mobile.display}</a> (call or text)</li>
               <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-              <li><a href={`mailto:${site.email2}`}>{site.email2}</a></li>
               <li>{site.region}</li>
               <li><strong>{site.support247}</strong></li>
               <li><FactText value={site.hours} /></li>

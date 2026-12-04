@@ -32,7 +32,6 @@ export const site = {
   // can be arranged around the clock (the original site's "24/7 Service").
   hours: "Phones answered 9am to 9pm, every day" as Fact,
   support247: "Support available 24/7",
-  email2: "goldendisability@gmail.com",
   // TODO(content): confirm the response-time promise (e.g. "within one business day").
   responseTime: ph("Response time, e.g. within one business day") as Fact,
   // TODO(content): confirm how quickly support usually starts.

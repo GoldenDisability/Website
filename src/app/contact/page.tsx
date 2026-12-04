@@ -22,7 +22,6 @@ export default function ContactPage() {
     { icon: "phone" as const, label: "Call us", value: site.phone.display, href: site.phone.href, note: "Free call. Answered 9am to 9pm, every day." },
     { icon: "message" as const, label: "Send a text", value: site.mobile.display, href: site.mobile.sms, note: "We'll text or call you back." },
     { icon: "mail" as const, label: "Email us", value: site.email, href: `mailto:${site.email}`, note: "If you'd rather write it down." },
-    { icon: "mail" as const, label: "Or email", value: site.email2, href: `mailto:${site.email2}`, note: "Either address reaches our team." },
   ];
   return (
     <>
