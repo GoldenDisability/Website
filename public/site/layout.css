@@ -885,3 +885,13 @@ html[data-a11y-readable] .gd-highlight { font-weight: 700; }
 .gd-input[type="date"] { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; -webkit-appearance: none; appearance: none; text-align: left; }
 .gd-input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
 .gd-form-grid .l-span-all { grid-column: 1 / -1; }
+
+/* Services cards: a short colour band with the icon in a round chip at the left (was a tall arch with the icon floating in the middle) */
+.l-svc__arch { height: 112px; border-radius: var(--radius-lg); place-items: center start; padding-inline: var(--space-5); }
+.l-svc__sun { width: 140px; height: 140px; left: auto; right: -30px; bottom: -70px; translate: 0 0; }
+.l-svc:hover .l-svc__sun, .l-svc:focus-within .l-svc__sun { transform: translateY(-12px); }
+.l-svc__icon { width: 64px; height: 64px; border-radius: 50%; background: var(--neutral-0); box-shadow: 0 2px 10px rgb(45 19 66 / .18); }
+.l-svc__arch--purple .l-svc__icon { color: var(--purple-800); }
+.l-svc__arch--gold .l-svc__icon, .l-svc__arch--lavender .l-svc__icon { color: var(--purple-800); }
+.l-svc__icon .gd-icon { width: 34px; height: 34px; }
+.l-svc:hover .l-svc__icon, .l-svc:focus-within .l-svc__icon { transform: scale(1.06); }
