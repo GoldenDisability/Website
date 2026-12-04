@@ -965,3 +965,12 @@ html[data-a11y-contrast="light"] .l-totop { border: 2px solid #111111; }
 .l-mega-wrap .gd-mega__icon { width: 36px; height: 36px; }
 .l-mega-wrap .gd-mega__item strong { font-size: 16px; margin: 0; }
 .l-mega-wrap .gd-mega__item span span { display: none; }
+
+/* Job application: requirement answers sit in two columns on wide screens */
+.l-reqs { display: grid; gap: var(--space-5); }
+@media (min-width: 700px) { .l-reqs { grid-template-columns: 1fr 1fr; } }
+.l-reqs { margin-top: var(--space-4); }
+.l-reqs .gd-field { display: flex; flex-direction: column; height: 100%; }
+.l-reqs .gd-select { margin-top: auto; }
+.l-reqs .gd-hint { margin-bottom: var(--space-2); }
+.l-reqs > .gd-field { margin: 0; }

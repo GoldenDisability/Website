@@ -5,6 +5,25 @@ import { Icon } from "../Icon";
 import { site } from "@/content/site";
 import { ErrorSummary, Field, Honeypot, Reassurance, SendError, SentMessage, isEmail, isPhone, type Errors } from "./shared";
 
+
+const roles = [
+  { value: "Support worker", hint: "Help participants at home and in the community" },
+  { value: "Something else", hint: "Tell us what you have in mind" },
+];
+const experience = ["New to the sector", "Under 2 years", "2 to 5 years", "5+ years"];
+const ANSWERS = ["Yes, I have it", "Not yet, but I'm open to getting it", "No"];
+/** What a support worker needs. Each one: have it, open to getting it, or no. */
+const requirements = [
+  { id: "wsc", label: "NDIS Worker Screening Check", hint: "Needed before you start. We'll guide you through applying." },
+  { id: "wwcc", label: "Working With Children Check", hint: "Needed if you support children or young people." },
+  { id: "police", label: "National Police Check", hint: "Recent, within the last 12 months." },
+  { id: "orientation", label: "NDIS Worker Orientation Module", hint: "Free online course, about 90 minutes." },
+  { id: "firstaid", label: "First Aid and CPR certificate", hint: "Current." },
+  { id: "cert", label: "Certificate III or IV in Individual Support or Disability", hint: "Or similar. Not essential if you have experience." },
+  { id: "licence", label: "Driver's licence", hint: "A current Australian licence." },
+  { id: "car", label: "Car you can use for work", hint: "Comprehensive insurance, to drive participants." },
+  { id: "referees", label: "Two referees", hint: "Work or character references we can contact." },
+];
 const labels: Record<string, string> = {
   "wf-name": "Your name",
   "wf-phone": "Phone",
@@ -12,30 +31,18 @@ const labels: Record<string, string> = {
   "wf-role": "Role",
   "wf-availability": "When you're free",
   "wf-rights": "Right to work",
+  ...Object.fromEntries(requirements.map((r) => [`wf-req-${r.id}`, r.label])),
   "wf-cv": "CV",
 };
 
-const roles = [
-  { value: "Support worker", hint: "Help participants at home and in the community" },
-  { value: "Something else", hint: "Tell us what you have in mind" },
-];
-const experience = ["New to the sector", "Under 2 years", "2 to 5 years", "5+ years"];
-const quals = [
-  "Certificate III or IV in Individual Support / Disability",
-  "First Aid and CPR",
-  "NDIS Worker Screening Check",
-  "Working With Children Check",
-  "Driver's licence",
-  "Own car",
-];
 const times = ["Weekdays", "Weekends", "Evenings", "Overnight"];
 const MAX_CV = 4 * 1024 * 1024;
 
 /** Apply for paid work: details, optional CV, sent to the office inbox with the CV attached. */
 export function WorkForm() {
-  const [v, setV] = useState({ name: "", phone: "", email: "", suburb: "", role: "", experience: "", rights: "", about: "", website: "" });
+  const [v, setV] = useState({ name: "", phone: "", email: "", suburb: "", role: "", experience: "", rights: "", languages: "", about: "", website: "" });
   const [avail, setAvail] = useState<string[]>([]);
-  const [q, setQ] = useState<string[]>([]);
+  const [req, setReq] = useState<Record<string, string>>({});
   const [cv, setCv] = useState<File | null>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
@@ -54,6 +61,9 @@ export function WorkForm() {
     else if (v.phone.trim() && !isPhone(v.phone)) e["wf-phone"] = "Check this, for example 0412 345 678";
     if (v.email.trim() && !isEmail(v.email)) e["wf-email"] = "Check this, for example name@example.com";
     if (!v.role) e["wf-role"] = "Choose one, or “Something else”";
+    requirements.forEach((r) => {
+      if (!req[r.id]) e[`wf-req-${r.id}`] = "Choose one";
+    });
     if (!avail.length) e["wf-availability"] = "Choose at least one";
     if (!v.rights) e["wf-rights"] = "Choose yes or no";
     if (cv) {
@@ -89,7 +99,8 @@ export function WorkForm() {
         f.set("about", v.about);
         f.set("website", v.website);
         avail.forEach((a) => f.append("availability", a));
-        q.forEach((x) => f.append("quals", x));
+        requirements.forEach((r) => f.append("req", `${r.label}::${req[r.id]}`));
+        f.set("languages", v.languages);
         if (cv) f.set("cv", cv);
         const res = await fetch("/api/apply", { method: "POST", body: f });
         ok = res.ok;
@@ -163,18 +174,23 @@ export function WorkForm() {
         </fieldset>
       </div>
 
-      <div className="gd-field" style={{ marginTop: 24 }}>
-        <fieldset className="gd-fieldset">
-          <legend>Qualifications and checks you have <span className="gd-muted">(pick any that apply)</span></legend>
-          <div className="gd-tiles">
-            {quals.map((x) => (
-              <label key={x} className="gd-tile">
-                <input type="checkbox" checked={q.includes(x)} onChange={() => toggle(q, setQ, x)} />
-                {x}
-              </label>
-            ))}
-          </div>
-        </fieldset>
+      <div style={{ marginTop: 24 }}>
+        <h3 className="gd-label" style={{ marginBottom: 4 }}>Checks and requirements</h3>
+        <p className="gd-hint" style={{ marginTop: 0 }}>
+          You don&apos;t need everything to apply. If you don&apos;t have one yet, choose &ldquo;open to getting it&rdquo; and we&apos;ll help you.
+        </p>
+        <div className="l-reqs">
+          {requirements.map((r) => (
+            <Field key={r.id} id={`wf-req-${r.id}`} label={r.label} hint={r.hint} error={errors[`wf-req-${r.id}`]}>
+              {(a) => (
+                <select className="gd-select" value={req[r.id] ?? ""} onChange={(e) => setReq((s) => ({ ...s, [r.id]: e.target.value }))} {...a}>
+                  <option value="">Choose one</option>
+                  {ANSWERS.map((x) => <option key={x}>{x}</option>)}
+                </select>
+              )}
+            </Field>
+          ))}
+        </div>
       </div>
 
       <div className={`gd-field${errors["wf-availability"] ? " gd-field--error" : ""}`} style={{ marginTop: 24 }}>
@@ -208,6 +224,9 @@ export function WorkForm() {
       </div>
 
       <div className="gd-form-grid" style={{ marginTop: 24 }}>
+        <Field id="wf-languages" label="Languages you speak besides English" optional hint="It helps us match you with participants." span2>
+          {(a) => <input className="gd-input" value={v.languages} onChange={set("languages")} {...a} />}
+        </Field>
         <Field id="wf-about" label="Tell us a little about you" optional hint="Why you'd like to work with us, or anything you'd like us to know." span2>
           {(a) => <textarea className="gd-textarea" rows={4} value={v.about} onChange={set("about")} {...a} />}
         </Field>

@@ -44,6 +44,15 @@ export async function POST(request: Request) {
   }
 
   const list = (k: string) => form.getAll(k).map((v) => clean(v, 80)).filter(Boolean).slice(0, 10);
+  // Each answer arrives as "Label::Answer". Only known answers are accepted.
+  const ANSWERS = ["Yes, I have it", "Not yet, but I'm open to getting it", "No"];
+  const requirementRows: [string, string][] = form
+    .getAll("req")
+    .map((v) => String(v).slice(0, 160).split("::"))
+    .filter((p) => p.length === 2 && ANSWERS.includes(p[1]))
+    .slice(0, 12)
+    .map(([label, answer]) => [label.slice(0, 80), answer]);
+
   const enquiry: Enquiry = {
     kind: "application",
     name,
@@ -67,7 +76,8 @@ export async function POST(request: Request) {
     extra: [
       ["Role", clean(form.get("role"), 60)],
       ["Experience", clean(form.get("experience"), 80)],
-      ["Qualifications and checks", list("quals").join(", ")],
+      ...requirementRows,
+      ["Languages besides English", clean(form.get("languages"), 100)],
       ["Right to work in Australia", clean(form.get("workRights"), 20)],
       ["CV", attachments[0] ? `Attached (${attachments[0].filename})` : "Not provided"],
     ],
