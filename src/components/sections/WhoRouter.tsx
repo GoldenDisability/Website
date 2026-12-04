@@ -29,7 +29,7 @@ export function WhoRouter() {
             <h2 id="who-router-title">Which best describes you?</h2>
           </div>
           <p className="gd-muted">
-            Not sure? Call <a href={site.phone.href}>{site.phone.display}</a>, answered 9am to 9pm, every day.
+            Not sure? Call <a href={site.phone.href}>{site.phone.display}</a>, any time, 24/7.
           </p>
         </div>
         <ul className="l-who__grid">

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const extra: FaqItem[] = [
   {
     q: "When can I reach you?",
-    a: "Our phones are answered 9am to 9pm, every day. Support itself can be arranged 24/7, including evenings, overnight and weekends. You can also book a callback at a time that suits you.",
+    a: "Support is available 24/7, including evenings, overnight and weekends, and you can call any time. You can also book a callback at a time that suits you.",
   },
   {
     q: "How do I become a volunteer?",
@@ -91,7 +91,7 @@ export default function FaqPage() {
         eyebrow="Still wondering?"
         title="Ask us"
         golden="anything at all"
-        text={`Call ${site.phone.display}, answered 9am to 9pm every day. Or book a free chat and we'll call you.`}
+        text={`Call ${site.phone.display}, any time, 24/7. Or book a free chat and we'll call you.`}
       />
     </>
   );

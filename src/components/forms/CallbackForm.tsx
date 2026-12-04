@@ -18,7 +18,7 @@ const labels: Record<string, string> = {
 const days = ["As soon as possible", "Today", "Tomorrow", "Another day"];
 const times = ["Morning (9am to 12pm)", "Afternoon (12pm to 5pm)", "Evening (5pm to 9pm)"];
 
-/** Schedule a callback: pick a day and a time window inside phone hours (9am to 9pm, every day). */
+/** Schedule a callback: pick a day and a time window at a time that suits you. */
 export function CallbackForm() {
   const [v, setV] = useState({ name: "", phone: "", day: "", date: "", time: [] as string[], audience: "", message: "", website: "" });
   const [errors, setErrors] = useState<Errors>({});

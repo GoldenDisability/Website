@@ -5,7 +5,7 @@ import { homePhotos } from "@/content/photos";
 const promises: { icon: IconName; title: string; text: string }[] = [
   { icon: "users", title: "The same faces, every visit", text: "You meet your support workers before support starts, and we keep the same people with you wherever we can." },
   { icon: "shield-check", title: "Clear costs, no surprises", text: "Everything is charged within the NDIS price limits and written into a plain-English service agreement." },
-  { icon: "clock", title: "There when you need us", text: "Support can be arranged 24/7, including evenings, overnight and weekends. Our phones are answered 9am to 9pm, every day." },
+  { icon: "clock", title: "There when you need us", text: "Support can be arranged 24/7, including evenings, overnight and weekends. Call us any time, day or night." },
   { icon: "heart", title: "Your life, your say", text: "Your goals and your routine lead. If something isn't working, tell us and we'll change it." },
 ];
 

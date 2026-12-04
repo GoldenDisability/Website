@@ -1,6 +1,6 @@
 import type { LucideIcon, LucideProps } from "lucide-react";
 import {
-  Accessibility, ArrowDown, ArrowUp, ArrowRight, Briefcase, Calendar, Car, Check, ChevronDown, CircleAlert, CircleCheck,
+  Accessibility, ArrowDown, ArrowUp, ArrowRight, Briefcase, Building2, Calendar, Car, Check, ChevronDown, CircleAlert, CircleCheck,
   Clock, Compass, Contrast, Ear, FileText, GraduationCap, HandHeart, Heart, House, Languages, Lock,
   Mail, MapPin, Menu, MessageSquareText, Palette, Pause, Phone, Play, ShieldCheck, Sparkles,
   Stethoscope, User, Users, X,
@@ -14,6 +14,7 @@ const icons = {
   "arrow-up": ArrowUp,
   "arrow-right": ArrowRight,
   briefcase: Briefcase,
+  building: Building2,
   calendar: Calendar,
   car: Car,
   check: Check,

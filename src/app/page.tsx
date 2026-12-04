@@ -37,6 +37,7 @@ export default function Home() {
           "@type": "LocalBusiness",
           "@id": `${site.url}/#business`,
           name: site.name,
+          legalName: site.legalName,
           url: site.url,
           telephone: site.phone.e164,
           email: site.email,
@@ -46,12 +47,14 @@ export default function Home() {
           image: `${site.url}/opengraph-image.png`,
           description: "Registered NDIS provider in Melbourne offering personal care, community participation, life skills and transport, with support available 24/7.",
           knowsAbout: services.map((s) => s.name),
-          // Phones are answered 9am to 9pm every day; support itself can be arranged around the clock.
+          sameAs: [site.social.facebook, site.social.instagram, site.social.tiktok],
+          identifier: { "@type": "PropertyValue", name: "NDIS registration number", value: site.ndisRegistration },
+          // Support is available around the clock (as on the Google Business Profile); the office is open 9am to 5pm.
           openingHoursSpecification: {
             "@type": "OpeningHoursSpecification",
             dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-            opens: "09:00",
-            closes: "21:00",
+            opens: "00:00",
+            closes: "23:59",
           },
           contactPoint: {
             "@type": "ContactPoint",
@@ -62,7 +65,14 @@ export default function Home() {
             availableLanguage: "English",
           },
           areaServed: { "@type": "City", name: "Melbourne" },
-          address: { "@type": "PostalAddress", addressLocality: "Melbourne", addressRegion: "VIC", addressCountry: "AU" },
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: `${site.address.line1}, ${site.address.line2}`,
+            addressLocality: site.address.suburb,
+            addressRegion: site.address.state,
+            postalCode: site.address.postcode,
+            addressCountry: "AU",
+          },
           hasOfferCatalog: {
             "@type": "OfferCatalog",
             name: "NDIS services",

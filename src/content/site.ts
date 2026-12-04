@@ -26,18 +26,36 @@ export const site = {
   abn: "66 678 102 924",
   region: "Melbourne, Victoria",
 
-  // TODO(content): supply the NDIS registration number.
-  ndisRegistration: ph("NDIS registration number") as Fact,
-  // Confirmed by the business: phones answered 9am to 9pm, 7 days; support itself
+  ndisRegistration: "4050172221" as Fact,
+  legalName: "Golden Disability Pty Ltd",
+  // Confirmed by the business: support and phones are available 24/7; support itself
   // can be arranged around the clock (the original site's "24/7 Service").
-  hours: "Phones answered 9am to 9pm, every day" as Fact,
+  hours: "Call any time, 24/7" as Fact,
   support247: "Support available 24/7",
   // TODO(content): confirm the response-time promise (e.g. "within one business day").
   responseTime: ph("Response time, e.g. within one business day") as Fact,
   // TODO(content): confirm how quickly support usually starts.
   startTime: ph("Usual time to start, e.g. within 2 weeks") as Fact,
-  // TODO(content): supply a street address, or confirm we show "Melbourne" only.
-  address: ph("Office street address") as Fact,
+  // Head office. Support itself is delivered in people's homes and communities across Melbourne.
+  address: {
+    line1: "Level 17, Tower 4, Collins Square",
+    line2: "727 Collins Street",
+    suburb: "Docklands",
+    state: "VIC",
+    postcode: "3008",
+  },
+  officeHours: "Office open 9am to 5pm",
+  social: {
+    instagram: "https://www.instagram.com/goldendisability/",
+    tiktok: "https://www.tiktok.com/@goldendisability",
+    facebook: "https://www.facebook.com/share/191DijEbhU/?mibextid=wwXIfr",
+  },
+  // Google Business Profile (as shown on Google): 5.0 from 2 reviews.
+  google: {
+    rating: "5.0",
+    reviews: 2,
+    url: "https://www.google.com/maps/search/?api=1&query=Golden+Disability+Pty+Ltd+Collins+Square+727+Collins+Street+Docklands",
+  },
   // TODO(content): list the suburbs / regions actually served.
   suburbs: ph("Suburbs and regions we serve") as Fact,
 

@@ -920,3 +920,20 @@ html[data-a11y-contrast="light"] .l-totop { border: 2px solid #111111; }
 .gd-form-foot > .gd-btn { justify-self: start; }
 @media (max-width: 639px) { .gd-form-foot > .gd-btn { justify-self: stretch; } }
 .l-privacy strong { display: block; }
+
+/* Address, social links, office */
+.l-address { font-style: normal; display: block; }
+.l-contact-info .l-address { margin: 2px 0 4px; color: var(--text-body); }
+.l-social { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
+.l-social a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; color: var(--text-on-brand); text-decoration: underline; text-underline-offset: 3px; }
+.l-social .gd-icon { width: 22px; height: 22px; }
+.gd-footer li address { margin: 0; }
+
+/* Contact: info cards sit under the form on phones, under the call options on desktop. */
+.l-contact__info { margin-top: 0; }
+@media (min-width: 960px) {
+  .l-contact { grid-template-areas: "ways form" "info form"; grid-template-rows: auto 1fr; row-gap: var(--space-6); }
+  .l-contact > :nth-child(1) { grid-area: ways; }
+  .l-contact__form { grid-area: form; }
+  .l-contact__info { grid-area: info; }
+}

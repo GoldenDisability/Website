@@ -6,7 +6,6 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
-import { FactText } from "./Placeholder";
 import { primaryNav, serviceNav } from "@/content/nav";
 import { site } from "@/content/site";
 
@@ -72,7 +71,7 @@ export function SiteHeader() {
       <div className="gd-header__utility">
         <div className="gd-container">
           <span>
-            {site.support247} across Melbourne <span aria-hidden="true">·</span> <FactText value={site.hours} />
+            {site.support247} across Melbourne
           </span>
           <span>
             <button type="button" className="l-utility-a11y" data-a11y-open>

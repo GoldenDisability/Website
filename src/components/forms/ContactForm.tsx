@@ -14,7 +14,7 @@ const labels: Record<string, string> = {
   "cf-audience": "Who is the support for?",
 };
 
-/** When suits you to talk: inside opening hours (9am to 9pm, every day). */
+/** When suits you to talk: at a time that suits you. */
 const times = ["Morning (9am to 12pm)", "Afternoon (12pm to 5pm)", "Evening (5pm to 9pm)"];
 
 /**

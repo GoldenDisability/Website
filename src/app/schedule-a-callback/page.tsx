@@ -9,7 +9,7 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "Schedule a callback",
   description:
-    "Pick a day and time and Golden Disability Services will call you. Phones answered 9am to 9pm, every day. Support available 24/7.",
+    "Pick a day and time and Golden Disability Services will call you. Support available 24/7.",
   alternates: { canonical: "/schedule-a-callback" },
 };
 

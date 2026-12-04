@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Icon } from "./Icon";
 import { Island } from "./Island";
 import { Logo } from "./Logo";
+import { SocialLinks } from "./SocialLinks";
 import { NewsletterForm } from "./forms/NewsletterForm";
 import { FactText, showPlaceholders } from "./Placeholder";
 import { serviceNav } from "@/content/nav";
@@ -22,9 +23,10 @@ export function SiteFooter() {
             </span>
             {(!isPlaceholder(site.ndisRegistration) || showPlaceholders) && (
               <p style={{ fontSize: 15, marginTop: 12 }}>
-                Registration number: <FactText value={site.ndisRegistration} />
+                NDIS registration no. <FactText value={site.ndisRegistration} />
               </p>
             )}
+            <SocialLinks />
           </div>
           <div>
             <h2>Services</h2>
@@ -61,9 +63,15 @@ export function SiteFooter() {
               <li><a href={site.phone.href}>{site.phone.display}</a></li>
               <li><a href={site.mobile.href}>{site.mobile.display}</a> (call or text)</li>
               <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-              <li>{site.region}</li>
+              <li>
+                <address className="l-address">
+                  {site.address.line1}<br />
+                  {site.address.line2}<br />
+                  {site.address.suburb} {site.address.state} {site.address.postcode}
+                </address>
+              </li>
+              <li>{site.officeHours}</li>
               <li><strong>{site.support247}</strong></li>
-              <li><FactText value={site.hours} /></li>
             </ul>
           </div>
         </div>

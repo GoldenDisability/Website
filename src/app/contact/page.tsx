@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const ways = [
-    { icon: "phone" as const, label: "Call us", value: site.phone.display, href: site.phone.href, note: "Free call. Answered 9am to 9pm, every day." },
+    { icon: "phone" as const, label: "Call us", value: site.phone.display, href: site.phone.href, note: "Free call. Any time, 24/7." },
     { icon: "message" as const, label: "Send a text", value: site.mobile.display, href: site.mobile.sms, note: "We'll text or call you back." },
     { icon: "mail" as const, label: "Email us", value: site.email, href: `mailto:${site.email}`, note: "If you'd rather write it down." },
   ];
@@ -55,45 +55,55 @@ export default function ContactPage() {
                   </li>
                 ))}
               </ul>
-              <div className="l-contact-info">
-                <div>
-                  <Icon name="clock" />
-                  <span>
-                    <strong>{site.support247}</strong>
-                    Including evenings, overnight and weekends. Phones answered 9am to 9pm, every day.
-                  </span>
-                </div>
-                <div>
-                  <Icon name="map-pin" />
-                  <span>
-                    <strong>We come to you</strong>
-                    Support at home and in the community across {site.region}.
-                  </span>
-                </div>
-                <div>
-                  <Icon name="calendar" />
-                  <span>
-                    <strong>Prefer we call you?</strong>
-                    <Link href="/schedule-a-callback">Pick a day and time for a callback</Link>
-                  </span>
-                </div>
-                <div>
-                  <Icon name="languages" />
-                  <span>
-                    <strong>Need an interpreter?</strong>
-                    Call TIS National on <a href="tel:131450">131 450</a> and ask them to call us.
-                  </span>
-                </div>
-                <div>
-                  <Icon name="ear" />
-                  <span>
-                    <strong>Deaf, hard of hearing or speech impaired?</strong>
-                    Use the <a href="https://www.accesshub.gov.au/about-the-nrs" rel="noopener">National Relay Service</a> and ask for {site.phone.display}.
-                  </span>
-                </div>
+            </div>
+            <div className="l-contact__form"><Island name="ContactForm"><ContactForm /></Island></div>
+            <div className="l-contact-info l-contact__info">
+              <div>
+                <Icon name="clock" />
+                <span>
+                  <strong>{site.support247}</strong>
+                  Including evenings, overnight and weekends.
+                </span>
+              </div>
+              <div>
+                <Icon name="map-pin" />
+                <span>
+                  <strong>We come to you</strong>
+                  Support at home and in the community across {site.region}.
+                </span>
+              </div>
+              <div>
+                <Icon name="building" />
+                <span>
+                  <strong>Our office</strong>
+                  <address className="l-address">
+                    {site.address.line1}, {site.address.line2}, {site.address.suburb} {site.address.state} {site.address.postcode}
+                  </address>
+                  {site.officeHours}. <a href={site.google.url} rel="noopener noreferrer" target="_blank">Get directions<span className="gd-sr-only"> (opens in a new tab)</span></a>
+                </span>
+              </div>
+              <div>
+                <Icon name="calendar" />
+                <span>
+                  <strong>Prefer we call you?</strong>
+                  <Link href="/schedule-a-callback">Pick a day and time for a callback</Link>
+                </span>
+              </div>
+              <div>
+                <Icon name="languages" />
+                <span>
+                  <strong>Need an interpreter?</strong>
+                  Call TIS National on <a href="tel:131450">131 450</a> and ask them to call us.
+                </span>
+              </div>
+              <div>
+                <Icon name="ear" />
+                <span>
+                  <strong>Deaf, hard of hearing or speech impaired?</strong>
+                  Use the <a href="https://www.accesshub.gov.au/about-the-nrs" rel="noopener">National Relay Service</a> and ask for {site.phone.display}.
+                </span>
               </div>
             </div>
-            <Island name="ContactForm"><ContactForm /></Island>
           </div>
         </div>
       </section>

@@ -35,7 +35,7 @@ export default function FeedbackPage() {
             <>
               <ul>
                 <li>
-                  Call <a href={site.phone.href}>{site.phone.display}</a> (answered 9am to 9pm, every day)
+                  Call <a href={site.phone.href}>{site.phone.display}</a> (any time, 24/7)
                 </li>
                 <li>
                   Text <a href={site.mobile.sms}>{site.mobile.display}</a>
