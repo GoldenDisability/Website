@@ -54,7 +54,7 @@ Old URLs for these redirect temporarily (see `next.config.ts`). The site doesn't
 
 ## Set-up
 
-- `ENQUIRY_WEBHOOK_URL`: where form enquiries are sent. Until it is set, forms show an error asking people to call. See README.
+- `RESEND_API_KEY`: switches on email delivery of every form to info@goldendisability.com.au (verify the domain in Resend first). Until it is set, forms show an error asking people to call. See README.
 
 ## Legal and policy pages (need a quick check by the business)
 

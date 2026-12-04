@@ -1,11 +1,13 @@
+import { sendEnquiryEmail } from "@/lib/enquiry-email";
+
 /**
- * Receives enquiries from the contact form, service-page enquiry form and the
- * callback picker, validates them, and forwards them as JSON to
- * ENQUIRY_WEBHOOK_URL (for example a Microsoft Power Automate, Zapier or Make
- * flow that emails info@ and logs to a spreadsheet).
+ * Receives everything a visitor fills in (contact, service enquiry, callback, referral,
+ * volunteer, newsletter), validates it, and emails it to the office inbox as one
+ * structured message (see src/lib/enquiry-email.ts). An optional ENQUIRY_WEBHOOK_URL
+ * also gets the JSON.
  *
- * If ENQUIRY_WEBHOOK_URL is not set, the route refuses with 503 so the form
- * tells the visitor to call instead of pretending the message was sent.
+ * If nothing is configured the route refuses with 503 so the form tells the visitor to
+ * call instead of pretending the message was sent.
  */
 
 const MAX = 2000;
@@ -50,24 +52,34 @@ export async function POST(request: Request) {
     return Response.json({ error: "missing-fields" }, { status: 422 });
   }
 
+  // Delivery: the office email (Resend) is the main route. An optional webhook (Zapier, Make, a CRM
+  // or a spreadsheet) also receives every enquiry as JSON. The visitor sees "sent" only if at least
+  // one route accepted it; if none is configured the form says so and asks them to call.
   const webhook = process.env.ENQUIRY_WEBHOOK_URL;
-  if (!webhook) {
-    console.error("ENQUIRY_WEBHOOK_URL is not set; enquiry not delivered.");
+  const [mail, hook] = await Promise.all([
+    sendEnquiryEmail(enquiry),
+    webhook
+      ? fetch(webhook, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(enquiry),
+          signal: AbortSignal.timeout(10_000),
+        })
+          .then((r) => r.ok)
+          .catch((err) => {
+            console.error("Enquiry webhook failed", err);
+            return false;
+          })
+      : Promise.resolve(null),
+  ]);
+
+  if (!mail.configured && !webhook) {
+    console.error("Neither RESEND_API_KEY nor ENQUIRY_WEBHOOK_URL is set; enquiry not delivered.");
     return Response.json({ error: "not-configured" }, { status: 503 });
   }
-
-  try {
-    const res = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(enquiry),
-      signal: AbortSignal.timeout(10_000),
-    });
-    if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
-  } catch (err) {
-    console.error("Enquiry delivery failed", err);
+  if (!mail.ok && hook !== true) {
+    console.error("Enquiry delivery failed", { mail, hook });
     return Response.json({ error: "delivery-failed" }, { status: 502 });
   }
-
   return Response.json({ ok: true });
 }
