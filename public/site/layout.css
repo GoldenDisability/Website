@@ -821,10 +821,20 @@ html[data-a11y-readable] .gd-highlight { font-weight: 700; }
    Nothing here changes light mode. */
 [data-theme="dark"] {
   color-scheme: dark;
-  --l-dk-page: color-mix(in srgb, var(--bg-page) 86%, var(--purple-500));
-  --l-dk-band: color-mix(in srgb, var(--bg-page) 82%, var(--purple-500));
-  --l-dk-card: color-mix(in srgb, var(--surface-card) 86%, var(--purple-400));
-  --l-dk-edge: var(--border-default);
+  /* Dim, not black: a soft plum-grey so the brand stays but nothing is heavy */
+  --bg-page: #2b2631; --bg-subtle: #312b38; --bg-cream: #312b38; --bg-lavender: #332c3b;
+  --bg-brand: #3d3447; --bg-brand-deep: #241f29; --bg-twilight: #241f29;
+  --surface-card: #3a3342; --surface-raised: #423a4b; --surface-sunken: #25212a;
+  --surface-gold-soft: #4a402f;
+  --text-heading: #fbf6ec; --text-body: #efe9f2; --text-muted: #cfc6d6; --text-on-brand-muted: #ddd3e5;
+  --text-link: var(--gold-200);
+  --border-subtle: #4a4253; --border-default: #5b5266; --border-control: #a99fb4;
+  --action-ghost-hover: #423a4b;
+  --overlay-hero: rgba(36, 31, 41, 0.78);
+  --l-dk-page: var(--bg-page);
+  --l-dk-band: var(--bg-subtle);
+  --l-dk-card: var(--surface-card);
+  --l-dk-edge: var(--border-subtle);
 }
 [data-theme="dark"] body,
 [data-theme="dark"] .gd-section,
@@ -832,7 +842,7 @@ html[data-a11y-readable] .gd-highlight { font-weight: 700; }
 [data-theme="dark"] :is(.gd-section--cream, .gd-section--subtle, .gd-section--lavender) { background: var(--l-dk-band); }
 
 /* Header and footer: the darkest brand shade, so the page sits between them */
-[data-theme="dark"] .gd-header { background: var(--bg-brand-deep); border-bottom: 1px solid var(--l-dk-edge); }
+[data-theme="dark"] .gd-header { background: var(--surface-raised); border-bottom: 1px solid var(--l-dk-edge); }
 [data-theme="dark"] .gd-footer { background: var(--bg-brand-deep); border-top: 1px solid var(--l-dk-edge); }
 
 /* Every card is the same: one surface, one thin edge, no glow */
@@ -870,3 +880,7 @@ html[data-a11y-readable] .gd-highlight { font-weight: 700; }
 
 /* Dark mode: fewer decorations, so the page feels calm */
 [data-theme="dark"] :is(.l-page-hero, .gd-cta) :is(.gd-orbit, .gd-sun) { display: none; }
+[data-theme="dark"] .gd-faq__chev { background: var(--surface-raised); color: var(--gold-200); }
+[data-theme="dark"] .gd-twilight { background: var(--bg-brand); }
+[data-theme="dark"] .gd-header__utility { background: var(--bg-brand); color: var(--text-body); }
+[data-theme="dark"] .gd-btn--secondary { border: 2px solid var(--border-control); }
