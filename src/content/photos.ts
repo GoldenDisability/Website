@@ -26,7 +26,7 @@ export const servicePhotos: Record<string, { hero: Photo; day: Photo }> = {
   },
   "innovative-community-participation": {
     hero: { src: "/photos/innovative.webp", alt: "A man in a wheelchair painting a colourful community mural with a support worker" },
-    day: { src: "/photos/innovative-day.webp", alt: "A small group around a table planning a creative project: a woman in a wheelchair painting, a support worker, and friends with a camera and laptop" },
+    day: { src: "/photos/innovative-day-creative.webp", alt: "A small group around a table planning a creative project: a woman in a wheelchair painting, a support worker, and friends with a camera and laptop" },
   },
   "daily-living-and-life-skills": {
     hero: { src: "/photos/life-skills.webp", alt: "A man chopping vegetables in a kitchen while a support worker encourages him" },
