@@ -31,7 +31,7 @@ export const revalidate = 86400;
 
 export const viewport: Viewport = {
   themeColor: "#140820",
-  colorScheme: "light dark",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

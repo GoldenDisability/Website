@@ -820,10 +820,11 @@ html[data-a11y-readable] .gd-highlight { font-weight: 700; }
    One page colour, one card colour, purple only as a quiet edge, gold for actions.
    Nothing here changes light mode. */
 [data-theme="dark"] {
-  --l-dk-page: var(--bg-page);
-  --l-dk-band: var(--bg-subtle);
-  --l-dk-card: var(--surface-card);
-  --l-dk-edge: var(--border-subtle);
+  color-scheme: dark;
+  --l-dk-page: color-mix(in srgb, var(--bg-page) 86%, var(--purple-500));
+  --l-dk-band: color-mix(in srgb, var(--bg-page) 82%, var(--purple-500));
+  --l-dk-card: color-mix(in srgb, var(--surface-card) 86%, var(--purple-400));
+  --l-dk-edge: var(--border-default);
 }
 [data-theme="dark"] body,
 [data-theme="dark"] .gd-section,
@@ -854,8 +855,9 @@ html[data-a11y-readable] .gd-highlight { font-weight: 700; }
 /* How it works: one calm background, the sun dimmed */
 [data-theme="dark"] .l-journey,
 [data-theme="dark"] .l-journey[data-step] { background: var(--l-dk-band); }
-[data-theme="dark"] .l-journey__steps li { opacity: .6; }
-[data-theme="dark"] .l-journey__steps li p { color: var(--text-muted); }
+[data-theme="dark"] .l-journey__steps li { opacity: 1; }
+[data-theme="dark"] .l-journey__steps li p { color: var(--text-body); }
+[data-theme="dark"] .l-journey__steps li[data-active="false"] h3 { color: var(--text-muted); }
 [data-theme="dark"] .l-journey__arch { filter: saturate(.75) brightness(.8); }
 
 /* Closing banner: a card, not a purple slab */
@@ -865,3 +867,6 @@ html[data-a11y-readable] .gd-highlight { font-weight: 700; }
 [data-theme="dark"] :is(.gd-input, .gd-select, .gd-textarea) { background: var(--surface-sunken); border-color: var(--border-control); color: var(--text-heading); }
 [data-theme="dark"] .gd-tile { background: var(--surface-sunken); border-color: var(--border-default); }
 [data-theme="dark"] .gd-tile:has(input:checked) { background: var(--surface-gold-soft); border-color: var(--gold-300); box-shadow: inset 0 0 0 1px var(--gold-300); }
+
+/* Dark mode: fewer decorations, so the page feels calm */
+[data-theme="dark"] :is(.l-page-hero, .gd-cta) :is(.gd-orbit, .gd-sun) { display: none; }
