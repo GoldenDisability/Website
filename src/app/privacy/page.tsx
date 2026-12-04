@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy policy"
       lead="Your information is yours. Here’s what we collect, why we need it, and how we keep it safe."
-      updated="3 December 2026"
+      updated="4 December 2026"
       summary={
         <>
           <h2>The short version</h2>
@@ -97,6 +97,28 @@ export default function PrivacyPage() {
               <li>to handle feedback, complaints and incidents</li>
               <li>to meet our legal and NDIS obligations, including audits</li>
             </ul>
+          ),
+        },
+        {
+          id: "applications",
+          title: "Job applications and volunteering",
+          body: (
+            <>
+              <p>
+                If you apply to work or volunteer with us, we collect what you tell us on the form: your name and contact
+                details, your suburb, your experience, qualifications and checks, when you’re available, whether you have
+                the right to work in Australia, and any CV or message you choose to add.
+              </p>
+              <p>
+                We use it only to assess your application and contact you about it. It is emailed to our office inbox and
+                seen only by the people involved in hiring. Where a role needs it, we will ask for more, such as
+                identification and your NDIS Worker Screening Check, at a later stage and with your agreement.
+              </p>
+              <p>
+                We keep applications for as long as we need them to consider you for roles, then delete them. You can ask
+                us to delete yours at any time by emailing {site.email}.
+              </p>
+            </>
           ),
         },
         {
