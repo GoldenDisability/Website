@@ -29,9 +29,22 @@ export function ContactForm() {
   const done = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const f = new URLSearchParams(window.location.search).get("for");
+    const q = new URLSearchParams(window.location.search);
+    const f = q.get("for");
+    // Answers from the "Find the right support" picker on the home page.
+    const needs = (q.get("needs") || "").split("|").filter(Boolean).slice(0, 12);
+    const other = (q.get("other") || "").slice(0, 400);
+    const lines = [
+      needs.length ? `I'd like help with: ${needs.join("; ")}.` : "",
+      other ? `Something else: ${other}` : "",
+      q.get("unsure") ? "I'm not sure yet what I need." : "",
+    ].filter(Boolean);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of browser-only state after hydration
-    if (f && audiences.some((a) => a.value === f)) setV((s) => ({ ...s, audience: f }));
+    setV((s) => ({
+      ...s,
+      audience: f && audiences.some((a) => a.value === f) ? f : s.audience,
+      message: lines.length && !s.message ? lines.join("\n") : s.message,
+    }));
   }, []);
 
   const set = (k: keyof typeof v) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>

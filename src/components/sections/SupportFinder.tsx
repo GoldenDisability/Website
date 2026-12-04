@@ -15,7 +15,8 @@ const needs = [
   { id: "travel", label: "Getting to appointments, work or activities", services: ["travel-and-transport"] },
   { id: "new", label: "Building confidence and trying new things", services: ["innovative-community-participation"] },
   { id: "group", label: "A regular group or program to belong to", services: ["group-centre-activities"] },
-  { id: "unsure", label: "Something else, or not sure yet", services: [] as string[] },
+  { id: "other", label: "Something else", services: [] as string[] },
+  { id: "unsure", label: "Not sure yet", services: [] as string[] },
 ];
 const allSlugs = [...new Set(needs.flatMap((n) => n.services))];
 
@@ -25,67 +26,90 @@ const allSlugs = [...new Set(needs.flatMap((n) => n.services))];
  */
 export function SupportFinder() {
   const [picked, setPicked] = useState<string[]>([]);
+  const [other, setOther] = useState("");
   const unsure = picked.includes("unsure");
+  const wantsOther = picked.includes("other");
   const matched = new Set(needs.filter((n) => picked.includes(n.id)).flatMap((n) => n.services));
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
+  // What they picked travels to the contact form, so they don't have to type it again.
+  const chosen = needs.filter((n) => picked.includes(n.id) && n.services.length).map((n) => n.label);
+  const params = new URLSearchParams();
+  if (chosen.length) params.set("needs", chosen.join("|"));
+  if (wantsOther && other.trim()) params.set("other", other.trim().slice(0, 400));
+  if (unsure) params.set("unsure", "1");
+  const href = `/contact${params.size ? `?${params}` : ""}#enquire`;
+
   return (
-    <section className="gd-section gd-section--cream" aria-labelledby="finder-title" data-finder>
+    <section className="gd-section gd-section--lavender" aria-labelledby="finder-title" data-finder>
       <div className="gd-container">
         <div className="l-finder">
-          <div>
+          <div className="l-finder__head">
             <p className="gd-eyebrow">Find the right support</p>
             <h2 id="finder-title">What would make life a little easier?</h2>
             <p className="gd-muted">
-              For yourself or someone you care for. Tap anything that sounds familiar. No NDIS words needed, and if
-              you can&apos;t see it here, we can probably still help.
+              For yourself or someone you care for. Tap anything that sounds familiar. No NDIS words needed.
             </p>
-            <div className="l-finder__chips" role="group" aria-label="Things you'd like help with">
-              {needs.map((n) => (
-                <button
-                  key={n.id}
-                  type="button"
-                  className="l-finder__chip"
-                  aria-pressed={picked.includes(n.id)}
-                  data-services={n.services.join(",")}
-                  data-unsure={n.id === "unsure" ? "" : undefined}
-                  onClick={() => toggle(n.id)}
-                >
-                  <Icon name="check" size="sm" />
-                  {n.label}
-                </button>
-              ))}
-            </div>
           </div>
-          <div className="l-finder__result" aria-live="polite">
-            <p className="l-finder__empty" hidden={picked.length > 0}>
-              Your matches show up here as you choose.
-            </p>
-            <div className="l-finder__unsure" hidden={!unsure}>
-              <strong>That&apos;s completely fine.</strong>
-              <span>
-                Most people aren&apos;t sure at first. Tell us a little about your week and we&apos;ll work it out
-                together, whatever the disability and whatever the goal.
-              </span>
-            </div>
-            <ul className="l-finder__list">
-              {allSlugs.map((slug) => {
-                const s = getService(slug)!;
-                return (
-                  <li key={slug} data-slug={slug} hidden={!matched.has(slug)}>
-                    <Link href={servicePath(slug)}>
-                      <span className="gd-service__icon"><Icon name={s.icon} /></span>
-                      <span>
-                        <strong>{s.name}</strong>
-                        <span>{s.tagline}</span>
-                      </span>
-                      <Icon name="arrow-right" />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-            <Link className="gd-btn gd-btn--primary gd-btn--lg gd-btn--block l-finder__cta" href="/contact#enquire" hidden={picked.length === 0}>
+          <div className="l-finder__chips" role="group" aria-label="Things you'd like help with">
+            {needs.map((n) => (
+              <button
+                key={n.id}
+                type="button"
+                className="l-finder__chip"
+                aria-pressed={picked.includes(n.id)}
+                onClick={() => toggle(n.id)}
+              >
+                <Icon name="check" size="sm" />
+                {n.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="l-finder__result" aria-live="polite" hidden={picked.length === 0}>
+            {wantsOther && (
+              <div className="l-finder__other">
+                <label className="gd-label" htmlFor="finder-other">What would help? <span className="gd-muted">(optional)</span></label>
+                <textarea
+                  id="finder-other"
+                  className="gd-textarea"
+                  rows={2}
+                  maxLength={400}
+                  value={other}
+                  onChange={(e) => setOther(e.target.value)}
+                  placeholder="For example: help with shopping, or someone to go to the gym with"
+                />
+              </div>
+            )}
+            {unsure && (
+              <div className="l-finder__unsure">
+                <strong>That&apos;s completely fine.</strong>
+                <span>
+                  Most people aren&apos;t sure at first. Tell us a little about your week and we&apos;ll work it out
+                  together, whatever the disability and whatever the goal.
+                </span>
+              </div>
+            )}
+            {matched.size > 0 && (
+              <ul className="l-finder__list">
+                {allSlugs.filter((slug) => matched.has(slug)).map((slug) => {
+                  const s = getService(slug)!;
+                  return (
+                    <li key={slug} data-slug={slug}>
+                      <Link href={servicePath(slug)}>
+                        <span className="gd-service__icon"><Icon name={s.icon} /></span>
+                        <span>
+                          <strong>{s.name}</strong>
+                          <span>{s.tagline}</span>
+                        </span>
+                        <Icon name="arrow-right" />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            <Link className="gd-btn gd-btn--primary gd-btn--lg l-finder__cta" href={href}>
               {matched.size > 0 ? "Ask us about this" : "Talk it through with us"} <Icon name="arrow-right" />
             </Link>
           </div>

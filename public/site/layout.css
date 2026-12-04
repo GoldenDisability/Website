@@ -114,7 +114,9 @@ main:focus { outline: none; }
 .l-belief blockquote p { font-family: var(--font-display); font-size: clamp(24px, 1vw + 19px, 30px); line-height: 1.35; color: var(--text-heading); }
 
 /* Values grid (each value with its everyday meaning) */
-.l-values { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); list-style: none; margin: 0; padding: 0; }
+.l-values { display: grid; gap: var(--space-8) var(--space-6); grid-template-columns: minmax(0, 1fr); list-style: none; margin: 0; padding: 0; }
+@media (min-width: 640px) { .l-values { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .l-values { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .l-values li { border-top: var(--border-control) solid var(--gold-400); padding-top: var(--space-4); }
 .l-values strong { display: block; font-family: var(--font-display); font-style: italic; font-weight: 480; font-size: 26px; color: var(--text-heading); margin-bottom: var(--space-1); }
 .l-values span { font-size: 16px; color: var(--text-muted); }
@@ -251,10 +253,14 @@ html[data-motion="reduced"] .gd-bento-tile:hover .gd-bento-tile__arrow { transfo
 }
 
 /* ---- Support finder ---- */
-.l-finder { display: grid; gap: var(--space-10); }
-@media (min-width: 960px) { .l-finder { grid-template-columns: 7fr 5fr; gap: var(--space-16); align-items: start; } }
+.l-finder { display: grid; gap: var(--space-8); }
+.l-finder__head { max-width: 680px; }
+.l-finder__result[hidden] { display: none; }
+.l-finder__other { display: grid; gap: var(--space-2); margin-bottom: var(--space-5); }
+.l-finder__other .gd-textarea { width: 100%; }
 .l-finder h2 { margin-bottom: var(--space-3); }
-.l-finder__chips { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+.l-finder__chips { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+.l-finder .l-finder__chip { justify-content: flex-start; text-align: left; border-radius: var(--radius-md); }
 .l-finder__chip {
   display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: var(--space-3) var(--space-5);
   border-radius: 999px; border: var(--border-hairline) solid var(--border-subtle); background: var(--surface-card);
@@ -265,7 +271,7 @@ html[data-motion="reduced"] .gd-bento-tile:hover .gd-bento-tile__arrow { transfo
 .l-finder__chip:hover { border-color: var(--purple-600); transform: translateY(-1px); }
 .l-finder__chip[aria-pressed="true"] { background: var(--purple-700); border-color: var(--purple-700); color: var(--neutral-0); }
 .l-finder__chip[aria-pressed="true"] .gd-icon { display: inline-block; color: var(--gold-200); }
-.l-finder__result { min-height: 280px; padding: var(--space-8); border-radius: var(--radius-xl); background: var(--surface-card); box-shadow: var(--shadow-md); }
+.l-finder__result { max-width: 760px; padding: var(--space-8); border-radius: var(--radius-xl); background: var(--surface-card); box-shadow: var(--shadow-md); }
 .l-finder__empty { margin: 0; color: var(--text-muted); display: grid; place-items: center; min-height: 216px; text-align: center; border: 1.5px dashed var(--orbit-line); border-radius: var(--radius-lg); }
 .l-finder__empty[hidden] { display: none; }
 .l-finder__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
@@ -776,7 +782,8 @@ html[data-a11y-readable] .gd-highlight { font-weight: 700; }
 .l-who__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-3) var(--space-8); margin-bottom: var(--space-8); }
 .l-who__head h2 { margin: 0; }
 .l-who__head p.gd-muted { margin: 0; }
-.l-who__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.l-who__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+.l-finder .l-finder__chip { justify-content: flex-start; text-align: left; border-radius: var(--radius-md); }
 .l-who__grid a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-4); align-items: center; height: 100%; min-height: 88px; padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); background: var(--surface-card); box-shadow: var(--shadow-xs); color: var(--text-body); text-decoration: none; transition: border-color var(--duration-quick) var(--ease-soft), background var(--duration-quick) var(--ease-soft); }
 .l-who__grid a:hover { border-color: var(--action-primary); background: var(--bg-lavender); }
 .l-who__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--purple-700); color: var(--gold-200); }
