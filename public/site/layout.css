@@ -951,11 +951,10 @@ html[data-a11y-contrast="light"] .l-totop { border: 2px solid #111111; }
 .l-file { padding: var(--space-3); height: auto; }
 .l-file::file-selector-button { margin-right: var(--space-3); padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--border-accent); background: var(--surface-card); color: var(--text-link); font: inherit; font-weight: 700; cursor: pointer; }
 
-/* More ways to connect: a swipeable row on phones so five cards don't stack into a long list. */
-@media (max-width: 719px) {
-  .l-paths { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: var(--space-4); padding: 4px 4px var(--space-4); margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-4); -webkit-overflow-scrolling: touch; }
-  .l-paths > li { flex: 0 0 78%; max-width: 300px; scroll-snap-align: start; }
-}
+/* Pathways ("Get involved", "More ways to connect"): always one row that scrolls sideways. */
+.l-paths { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--space-4); gap: var(--space-4); margin-inline: calc(var(--space-4) * -1); padding: 4px var(--space-4) var(--space-4); -webkit-overflow-scrolling: touch; }
+.l-paths > li { flex: 0 0 min(78%, 300px); scroll-snap-align: start; }
+@media (min-width: 720px) { .l-paths > li { flex-basis: 290px; } }
 
 /* Services menu: compact so all ten services plus "All services" fit on screen. */
 .l-mega-wrap .gd-mega { max-height: calc(100vh - 150px); overflow-y: auto; overscroll-behavior: contain; }
