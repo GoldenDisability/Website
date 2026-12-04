@@ -1,0 +1,60 @@
+import type { Metadata } from "next";
+import { Island } from "@/components/Island";
+import { JsonLd } from "@/components/JsonLd";
+import { CtaBanner } from "@/components/sections/CtaBanner";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { HomeHero } from "@/components/sections/HomeHero";
+import { Journey } from "@/components/sections/Journey";
+import { WhoRouter } from "@/components/sections/WhoRouter";
+import { WhyUs } from "@/components/sections/WhyUs";
+import { SupportFinder } from "@/components/sections/SupportFinder";
+import { ServiceBento } from "@/components/sections/ServiceBento";
+import { homeFaq } from "@/content/faq";
+import { services, servicePath } from "@/content/services";
+import { site } from "@/content/site";
+
+export const metadata: Metadata = {
+  title: { absolute: "NDIS provider in Melbourne | Golden Disability Services" },
+  description:
+    "Registered NDIS provider in Melbourne. Personal care, household help, community participation, life skills, transport and group activities from a small, consistent team. Book a free chat.",
+  alternates: { canonical: "/" },
+};
+
+export default function Home() {
+  return (
+    <>
+      <HomeHero />
+      <WhoRouter />
+      <Island name="SupportFinder"><SupportFinder /></Island>
+      <ServiceBento />
+      <WhyUs />
+      <Island name="Journey"><Journey /></Island>
+      <FaqSection items={homeFaq} />
+      <CtaBanner />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          "@id": `${site.url}/#business`,
+          name: site.name,
+          url: site.url,
+          telephone: site.phone.e164,
+          email: site.email,
+          slogan: site.promise,
+          taxID: `ABN ${site.abn}`,
+          logo: `${site.url}/brand/golden-icon-gold.webp`,
+          areaServed: { "@type": "City", name: "Melbourne" },
+          address: { "@type": "PostalAddress", addressLocality: "Melbourne", addressRegion: "VIC", addressCountry: "AU" },
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "NDIS services",
+            itemListElement: services.map((s) => ({
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name: s.name, url: `${site.url}${servicePath(s.slug)}` },
+            })),
+          },
+        }}
+      />
+    </>
+  );
+}

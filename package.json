@@ -1,0 +1,27 @@
+{
+  "name": "golden-disability-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "preview": "node scripts/build-preview.cjs"
+  },
+  "dependencies": {
+    "lucide-react": "^1.87.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "^0.25.12",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "typescript": "^5"
+  }
+}
