@@ -48,7 +48,7 @@ export const site = {
   social: {
     instagram: "https://www.instagram.com/goldendisability/",
     tiktok: "https://www.tiktok.com/@goldendisability",
-    facebook: "https://www.facebook.com/share/191DijEbhU/?mibextid=wwXIfr",
+    facebook: "https://www.facebook.com/people/GoldenDisability/61596883605363/",
   },
   // Google Business Profile (as shown on Google): 5.0 from 2 reviews.
   google: {
