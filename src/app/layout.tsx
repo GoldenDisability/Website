@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   // Google Search Console verification code, set as GOOGLE_SITE_VERIFICATION in Vercel (optional).
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   title: {
-    default: "NDIS provider in Melbourne | Golden Disability Services",
+    default: "Golden Disability Services | NDIS Provider in Melbourne",
     template: "%s | Golden Disability Services",
   },
   description:
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_AU",
     type: "website",
-    title: "NDIS provider in Melbourne | Golden Disability Services",
+    title: "Golden Disability Services | NDIS Provider in Melbourne",
     description: "Registered NDIS provider in Melbourne. Personal care, community participation, life skills and more. Support available 24/7.",
   },
   twitter: { card: "summary_large_image" },

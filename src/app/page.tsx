@@ -14,7 +14,7 @@ import { services, servicePath } from "@/content/services";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "NDIS provider in Melbourne | Golden Disability Services" },
+  title: { absolute: "Golden Disability Services | NDIS Provider in Melbourne" },
   description:
     "Registered NDIS provider in Melbourne. Personal care, household help, community participation, life skills, transport and group activities from a small, consistent team. Book a free chat.",
   alternates: { canonical: "/" },
@@ -34,9 +34,22 @@ export default function Home() {
       <JsonLd
         data={{
           "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": `${site.url}/#website`,
+          url: site.url,
+          name: site.name,
+          alternateName: ["Golden Disability"],
+          inLanguage: "en-AU",
+          publisher: { "@id": `${site.url}/#business` },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
           "@type": "LocalBusiness",
           "@id": `${site.url}/#business`,
           name: site.name,
+          alternateName: ["Golden Disability", "Golden Disability Pty Ltd"],
           legalName: site.legalName,
           url: site.url,
           telephone: site.phone.e164,
